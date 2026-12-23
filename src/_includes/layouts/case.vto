@@ -6,31 +6,32 @@ layout: layouts/base.vto
     properties so the CSS stays in global.css. #}}
 {{ set stage = `--stage-bg:${project.stage.bg}; --stage-shadow:${project.stage.shadow}; --stage-border:${project.stage.border}` }}
 
-<section class="noc-wrap noc-case-back">
-  <a href="/work.html" class="noc-back">← Work</a>
+<section class="wrap case-back">
+  <a href="/work.html" class="back">← Work</a>
 </section>
 
-<section class="noc-wrap noc-case-head noc-rule-bottom">
-  <h1 class="noc-h1 noc-h1--case">{{ project.name }}</h1>
-  <div class="noc-case-meta">
+<section class="wrap case-head rule-bottom">
+  <div class="kicker">( 02 ) — CASE STUDY</div>
+  <h1>{{ project.name }}</h1>
+  <div class="case-meta">
     <div>
-      <span class="noc-kicker">Client</span>
-      <p class="noc-case-meta__value">{{ project.client }}</p>
+      <span class="kicker">Client</span>
+      <p class="case-meta__value">{{ project.client }}</p>
     </div>
     <div>
-      <span class="noc-kicker">Scope</span>
-      <p class="noc-case-meta__value">{{ project.kind }}</p>
+      <span class="kicker">Scope</span>
+      <p class="case-meta__value">{{ project.kind }}</p>
     </div>
     <div>
-      <span class="noc-kicker">Year</span>
-      <p class="noc-case-meta__value">{{ project.year }}</p>
+      <span class="kicker">Year</span>
+      <p class="case-meta__value">{{ project.year }}</p>
     </div>
     {{# Duration is optional. A festival site has no mission length worth
         stating, and a fourth cell holding a stand-in reads worse than three. #}}
     {{- if project.duration }}
     <div>
-      <span class="noc-kicker">Duration</span>
-      <p class="noc-case-meta__value">{{ project.duration }}</p>
+      <span class="kicker">Duration</span>
+      <p class="case-meta__value">{{ project.duration }}</p>
     </div>
     {{- /if }}
   </div>
@@ -38,77 +39,77 @@ layout: layouts/base.vto
 
 {{# `framed` is false for photography and garment mockups: a window chrome
     around a photograph would claim it is a screenshot. #}}
-<section class="noc-wrap noc-case-hero">
-  <div class="noc-stage" style="{{ stage }}">
+<section class="wrap case-hero">
+  <div class="stage" style="{{ stage }}">
     {{- if project.framed }}
-    <div class="noc-frame noc-frame--hero">
-      <div class="noc-frame__bar">
-        <span class="noc-frame__dot"></span>
-        <span class="noc-frame__dot"></span>
-        <span class="noc-frame__dot"></span>
-        <span class="noc-frame__url">{{ project.hero.url }}</span>
+    <div class="frame frame--hero">
+      <div class="frame__bar">
+        <span class="frame__dot"></span>
+        <span class="frame__dot"></span>
+        <span class="frame__dot"></span>
+        <span class="frame__url">{{ project.hero.url }}</span>
       </div>
       <img src="{{ project.hero.src }}" width="{{ project.hero.w }}" height="{{ project.hero.h }}"
            alt="{{ project.name }} — {{ project.hero.url }}" fetchpriority="high" />
     </div>
     {{- else }}
-    <img class="noc-plate noc-plate--hero" src="{{ project.hero.src }}"
+    <img class="plate plate--hero" src="{{ project.hero.src }}"
          width="{{ project.hero.w }}" height="{{ project.hero.h }}"
          alt="{{ project.name }} — {{ project.hero.alt }}" fetchpriority="high" />
     {{- /if }}
   </div>
 </section>
 
-<section class="noc-wrap noc-section noc-split noc-reveal">
-  <h2 class="noc-label">The context</h2>
-  <p class="noc-statement">{{ project.context }}</p>
+<section class="wrap section split reveal">
+  <h2 class="label">The context</h2>
+  <p class="statement">{{ project.context }}</p>
 </section>
 
-<section class="noc-wrap noc-section--flush-top noc-grid-2 noc-reveal">
+<section class="wrap section--tight grid-2 reveal">
   {{- for tile of project.tiles }}
-  <figure class="noc-figure" style="{{ stage }}">
-    <div class="noc-stage noc-stage--tile" style="--stage-bg:{{ tile.bg }}">
+  <figure class="figure" style="{{ stage }}">
+    <div class="stage stage--tile" style="--stage-bg:{{ tile.bg }}">
       <img src="{{ tile.src }}" width="{{ tile.w }}" height="{{ tile.h }}"
-           alt="{{ project.name }} — {{ tile.label }}" loading="lazy" class="noc-tile-img" />
+           alt="{{ project.name }} — {{ tile.label }}" loading="lazy" class="tile-img" />
     </div>
     <figcaption>{{ tile.label }}</figcaption>
   </figure>
   {{- /for }}
 </section>
 
-<section class="noc-rule-top noc-reveal">
-  <div class="noc-wrap noc-section">
-    <h2 class="noc-label noc-label--spaced">The reasoning</h2>
+<section class="rule-top reveal">
+  <div class="wrap section">
+    <h2 class="label label--spaced">The reasoning</h2>
     {{- for reason of project.reasons }}
-    <div class="noc-reason">
+    <div class="reason">
       <div>
-        <span class="noc-num noc-reason__num">{{ reason.num }}</span>
-        <h3 class="noc-h3">{{ reason.title }}</h3>
+        <span class="num">{{ reason.num }}</span>
+        <h3>{{ reason.title }}</h3>
       </div>
-      <p class="noc-prose">{{ reason.body }}</p>
+      <p class="prose">{{ reason.body }}</p>
     </div>
     {{- /for }}
   </div>
 </section>
 
-<section class="noc-wrap noc-section--flush-top noc-reveal">
-  <div class="noc-gallery{{ if project.galleryWide }} noc-gallery--single{{ /if }}">
+<section class="wrap section--tight reveal">
+  <div class="gallery{{ if project.galleryWide }} gallery--single{{ /if }}">
     {{- for item of project.gallery }}
-    <figure class="noc-figure{{ if item.raised }} noc-figure--raised{{ /if }}" style="{{ stage }}">
-      <div class="noc-stage" style="--stage-bg:{{ item.bg }}">
+    <figure class="figure{{ if item.raised }} figure--raised{{ /if }}" style="{{ stage }}">
+      <div class="stage" style="--stage-bg:{{ item.bg }}">
         {{- if item.framed }}
-        <div class="noc-frame">
-          <div class="noc-frame__bar">
-            <span class="noc-frame__dot"></span>
-            <span class="noc-frame__dot"></span>
-            <span class="noc-frame__dot"></span>
-            <span class="noc-frame__url">{{ item.url }}</span>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="frame__dot"></span>
+            <span class="frame__dot"></span>
+            <span class="frame__dot"></span>
+            <span class="frame__url">{{ item.url }}</span>
           </div>
           <img src="{{ item.src }}" width="{{ item.w }}" height="{{ item.h }}"
                alt="{{ project.name }} — {{ item.label }}" loading="lazy" />
         </div>
         {{- else }}
-        <img class="noc-plate" src="{{ item.src }}" width="{{ item.w }}" height="{{ item.h }}"
+        <img class="plate" src="{{ item.src }}" width="{{ item.w }}" height="{{ item.h }}"
              alt="{{ project.name }} — {{ item.label }}" loading="lazy" />
         {{- /if }}
       </div>
@@ -118,13 +119,13 @@ layout: layouts/base.vto
   </div>
 </section>
 
-<section class="noc-rule-top noc-reveal">
-  <div class="noc-wrap noc-section noc-split">
-    <h2 class="noc-label">What shipped</h2>
-    <div class="noc-deliverables">
+<section class="rule-top reveal">
+  <div class="wrap section split">
+    <h2 class="label">What shipped</h2>
+    <div class="deliverables">
       {{- for deliverable of project.deliverables }}
-      <div class="noc-deliverable">
-        <span class="noc-deliverable__num">{{ deliverable.num }}</span>
+      <div class="deliverable">
+        <span class="deliverable__num">{{ deliverable.num }}</span>
         <span>{{ deliverable.label }}</span>
       </div>
       {{- /for }}
@@ -132,12 +133,13 @@ layout: layouts/base.vto
   </div>
 </section>
 
-<section class="noc-rule-top noc-reveal">
-  <div class="noc-wrap noc-next">
+<section class="rule-top reveal">
+  <div class="wrap next">
     <div>
-      <span class="noc-kicker">Next project</span>
-      <p class="noc-next__name">{{ project.nextName }}</p>
+      <span class="kicker">Next project</span>
+      <p class="next__name">{{ project.nextName }}</p>
     </div>
-    <a href="{{ project.nextUrl }}" class="noc-btn noc-btn--outline">Open</a>
+    <a href="{{ project.nextUrl }}" class="btn-outline">Open</a>
   </div>
 </section>
+

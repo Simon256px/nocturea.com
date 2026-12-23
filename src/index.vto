@@ -2,68 +2,104 @@
 title: "Nocturea — Independent design studio"
 description: "Websites and visual identities for brands that refuse to look like everyone else. No templates, and one person from the first sketch to the last deployment."
 active: home
+bgVariant: home
+bgOpacity: 0.92
+extraScript: /js/home.js
 ---
-<section class="noc-wrap noc-section--home-hero noc-rule-bottom">
-  <p class="noc-eyebrow noc-eyebrow--hero">Independent design studio</p>
-  <h1 class="noc-h1 noc-h1--home">Websites and visual identities for brands that <span class="noc-accent">refuse</span> to look like everyone else.</h1>
-  <div class="noc-home-hero__foot">
-    <p class="noc-lead noc-lead--lg">No templates. Just craft. Every project starts on a blank page, and one person carries it from the first sketch to the last deployment.</p>
-    <div class="noc-btn-row">
-      <a href="/work.html" class="noc-btn noc-btn--primary">See the work</a>
-      <a href="/contact.html" class="noc-btn noc-btn--outline">Start a project</a>
+<section class="hero hero--nocturea">
+  <div class="hero-top fade d-15">
+    <span>( 01 ) — STUDIO</span>
+    <span>INDEPENDENT DESIGN STUDIO · 2026</span>
+  </div>
+  <div class="hero-middle">
+    <div class="title-wrap" aria-hidden="true">
+      <canvas id="title-canvas"></canvas>
+    </div>
+    <h1 class="hero-tagline fade d-34">Websites and visual identities for brands that <span class="accent">refuse</span> to look like everyone else.</h1>
+    <div class="hint fade d-100">BLOW ON THE PARTICLES</div>
+  </div>
+  <div class="hero-bottom">
+    <div class="avail fade d-45">
+      <div class="avail-label"><span class="pulse-dot"></span>OPEN FOR TWO PROJECTS THIS AUTUMN</div>
+      <p>No templates. Just craft. Every project starts on a blank page, and one person carries it from the first sketch to the last deployment.</p>
+    </div>
+    <div class="scroll-cue fade d-7">
+      <span>( SCROLL )</span>
+      <span class="fil"></span>
+    </div>
+    <div class="hero-actions fade d-55">
+      <a href="/work.html" class="btn-solid">SEE THE WORK <span>↗</span></a>
+      <a href="/contact.html" class="btn-outline">START A PROJECT <span>↗</span></a>
     </div>
   </div>
 </section>
 
-<section class="noc-wrap noc-reveal">
-  <div class="noc-pillars">
-    <div>
-      <span class="noc-num noc-pillar__num">01</span>
-      <h3>Zero templates</h3>
-      <p class="noc-body">Nothing is reused between projects. Type, grid and palette are chosen for your brand and no one else's.</p>
-    </div>
-    <div>
-      <span class="noc-num noc-pillar__num">02</span>
-      <h3>One person, start to finish</h3>
-      <p class="noc-body">You talk to the person doing the work. No account manager, no handover, no brief lost in translation.</p>
-    </div>
-    <div>
-      <span class="noc-num noc-pillar__num">03</span>
-      <h3>Revisions until you sign off</h3>
-      <p class="noc-body">A project ends when you are satisfied with it, not when a fixed number of rounds runs out.</p>
-    </div>
-  </div>
-</section>
-
-<section class="noc-wrap noc-section noc-reveal">
-  <div class="noc-section-head">
-    <h2 class="noc-label">Selected work</h2>
-    <a href="/work.html" class="noc-more">All projects →</a>
-  </div>
-  <div class="noc-grid-3">
-    {{- for project of projects.slice(0, 3) }}
-    <a href="{{ project.url }}" class="noc-project-card">
-      <div class="noc-project-card__shot">
-        <img src="{{ project.image.src }}" width="{{ project.image.w }}" height="{{ project.image.h }}"
-             alt="" loading="lazy" />
+<section class="home-principles">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">( 02 ) — PRINCIPLES</div>
+        <h2>How the studio works</h2>
       </div>
-      <div class="noc-project-card__meta">
-        <span class="noc-project-card__name">{{ project.name }}</span>
-        <span class="noc-project-card__year">{{ project.year }}</span>
+      <a href="/about.html" class="btn-outline">ABOUT THE STUDIO ↗</a>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <span class="principle-num">01</span>
+        <h3>Zero templates</h3>
+        <p>Nothing is reused between projects. Type, grid and palette are chosen for your brand and no one else's.</p>
       </div>
-      <div class="noc-project-card__kind">{{ project.kind }}</div>
-    </a>
-    {{- /for }}
+      <div class="principle-card">
+        <span class="principle-num">02</span>
+        <h3>One person, start to finish</h3>
+        <p>You talk to the person doing the work. No account manager, no handover, no brief lost in translation.</p>
+      </div>
+      <div class="principle-card">
+        <span class="principle-num">03</span>
+        <h3>Revisions until you sign off</h3>
+        <p>A project ends when you are satisfied with it, not when a fixed number of rounds runs out.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="noc-rule-top noc-reveal">
-  <div class="noc-wrap noc-section noc-cta">
-    <div>
-      <p class="noc-eyebrow noc-eyebrow--cta">Open for two projects this autumn</p>
-      <h2 class="noc-h2">Tell me what you are building.</h2>
-      <p>Three questions to answer: the project, the deadline, the budget. You get a written reply, not a sales call.</p>
+<section class="home-work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">( 03 ) — WORK</div>
+        <h2>Selected work</h2>
+      </div>
+      <a href="/work.html" class="btn-outline">ALL PROJECTS ↗</a>
     </div>
-    <a href="/contact.html" class="noc-btn noc-btn--primary noc-btn--lg">Contact</a>
+    <div class="work-cards">
+      {{- for project of projects.slice(0, 3) }}
+      <a href="{{ project.url }}" class="project-card work-card" style="--stage-bg:{{ project.stage.bg }}">
+        <div class="shot">
+          <img src="{{ project.image.src }}" width="{{ project.image.w }}" height="{{ project.image.h }}" alt="" loading="lazy" />
+        </div>
+        <div class="project-top">
+          <span class="project-idx">{{ project.num }}</span>
+          <span class="project-kind">{{ project.kind }}</span>
+          <span class="project-year">{{ project.year }}</span>
+        </div>
+        <h3 class="project-name">{{ project.name }} <span class="project-arrow">↗</span></h3>
+      </a>
+      {{- /for }}
+    </div>
+  </div>
+</section>
+
+<section class="home-cta">
+  <div class="wrap">
+    <div class="kicker">( 04 ) — CONTACT</div>
+    <div class="cta-block">
+      <div>
+        <p class="avail-label"><span class="pulse-dot"></span>OPEN FOR TWO PROJECTS THIS AUTUMN</p>
+        <h2>Tell me what you are building.</h2>
+        <p>Three questions to answer: the project, the deadline, the budget. You get a written reply, not a sales call.</p>
+      </div>
+      <a href="/contact.html" class="btn-solid">CONTACT ↗</a>
+    </div>
   </div>
 </section>

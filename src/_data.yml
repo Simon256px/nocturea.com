@@ -2,22 +2,17 @@
 # so the nav, footer and copyright live in exactly one place.
 layout: layouts/base.vto
 
-# No share image. The old one still carried the green Minecraft-era mark, so
-# link previews were advertising the previous brand. Until a replacement is
-# exported, previews fall back to title and description alone — set this to an
-# absolute URL and the og:image and large Twitter card come back on their own.
+# No share image. Until a replacement is exported, previews fall back to title
+# and description alone — set this to an absolute URL and the og:image and
+# large Twitter card come back on their own.
 ogImage: ""
 
 copyright: "© 2020 – 2027 Nocturea"
-fonts: "https://fonts.googleapis.com/css2?family=Archivo:wght@200;400;500;700;900&display=swap"
 
 # Cache buster for the stylesheet and the mark, which keep the same filename
-# every time their contents change. Neither is served with a Cache-Control
-# header, so browsers cache them heuristically — and favicons far longer than
-# that. Bump this whenever global.css or nocturea-mark.svg changes, otherwise
-# returning visitors keep the old one: that is how the green mark survived the
-# rebrand in tabs that had already seen it.
-assetVersion: "2026-08-19d"
+# every time their contents change. Bump it whenever styles.css or
+# nocturea-mark.svg changes.
+assetVersion: "2026-12-23a"
 
 # Drives both the header nav and the footer links.
 nav:
