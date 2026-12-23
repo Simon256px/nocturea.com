@@ -8,10 +8,10 @@
 #   sudo ln -s /etc/nginx/sites-available/nocturea.com /etc/nginx/sites-enabled/
 #   sudo nginx -t && sudo systemctl reload nginx
 #
-# Deploy: build locally with `deno task build`, then sync the _site/ output:
+# Deploy: build locally with `bun run build`, then sync the _site/ output:
 #   rsync -avz --delete _site/ user@server:/var/www/nocturea.com/
 #
-# No Deno process runs in production — nginx serves the built files directly.
+# No Bun process runs in production — nginx serves the built files directly.
 
 server {
     listen 80;
@@ -63,7 +63,7 @@ server {
     }
 
     # ---- Routing ----------------------------------------------------------
-    # URLs stay .html (Lume is configured with prettyUrls:false), so a plain
+    # URLs stay .html (build.ts writes plain .html files), so a plain
     # file lookup is all that's needed.
     location / {
         try_files $uri $uri/ =404;

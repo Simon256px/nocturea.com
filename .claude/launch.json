@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "lume",
-      "runtimeExecutable": "deno",
-      "runtimeArgs": ["task", "serve"],
+      "name": "site",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "dev"],
       "port": 3000
     }
   ]

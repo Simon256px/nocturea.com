@@ -60,8 +60,9 @@ src/
   about.vto         About
   contact.vto       Contact form (posts to Formspree)
   404.vto           Not found
-  case.page.js      Leftover from the Lume era, not used by build.ts
-  global.css        All styles
+  fr/               French pages, built from the same layouts
+  styles.css        All styles
+  js/, fonts/       Browser scripts and self-hosted fonts
   public/           Static files, copied as-is
 _site/              Build output. Generated: never edit, never commit.
 ```

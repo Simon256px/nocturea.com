@@ -24,7 +24,7 @@ const projects = [
     summary:
       "The studio's own first site: a twelve-page static build that ships zero JavaScript and presents five services as a Minecraft-style module grid.",
     context:
-      "Nocturea builds, hosts and designs Minecraft experiences, and its own site had grown into twelve hand-maintained HTML files with the nav and footer copy-pasted into every one of them. The rebuild moved the whole thing onto Lume and Deno: content in one file per page, nav, footer and copyright in a single shared data file, and a production output that is nothing but static files behind nginx.",
+      "Nocturea builds, hosts and designs Minecraft experiences, and its own site had grown into twelve hand-maintained HTML files with the nav and footer copy-pasted into every one of them. The rebuild moved the whole thing onto Bun and Vento: content in one file per page, nav, footer and copyright in a single shared data file, and a production output that is nothing but static files behind nginx.",
     image: "/public/shots/nocturea-v1-home.webp",
     imageRatio: "909/909",
     hero: {
@@ -67,7 +67,7 @@ const projects = [
     deliverables: [
       "Mark and dark-mode visual system, one accent",
       "Type system: Space Grotesk and JetBrains Mono",
-      "Twelve-page static site on Lume and Deno",
+      "Twelve-page static site on Bun and Vento",
       "Shared layout with per-page front matter",
       "nginx deployment config with caching and 404 handling",
     ],
@@ -233,15 +233,15 @@ const projects = [
     year: "2026",
     duration: "In-house, ongoing",
     summary:
-      "A scientific-news aggregator that collects 44 public RSS feeds from 16 French research organisations every thirty minutes and makes them searchable in one dark terminal-like console.",
+      "A scientific-news aggregator that collects 22 public RSS feeds from 20 French and European research organisations and science media every thirty minutes and makes them searchable in one dark terminal-like console.",
     context:
-      "Research news in France is scattered across dozens of institutional feeds — CNRS institutes and regional delegations, Inserm, Inria, CEA, CERN, ESA, IRD and a handful of science media — each with its own site and none with a shared index. CNRS//FLUX collects all of them on a thirty-minute schedule, deduplicates and indexes them in Deno KV, and serves one searchable feed. The whole stack is Deno: Fresh for server rendering and islands, Hono for the API, Deno KV for storage, Deno.cron for the collection.",
+      "Research news in France is scattered across dozens of institutional feeds — CNRS Le Journal, Inserm, CEA, CERN, ESA, IRD and a handful of science media — each with its own site and none with a shared index. CNRS//FLUX collects all of them on a thirty-minute schedule, deduplicates and indexes them in SQLite, and serves one searchable feed. The whole stack runs on Bun: Hono for server rendering and the API, bun:sqlite for storage, Bun.cron for the collection.",
     image: "/public/shots/cf-page-home.webp",
     imageRatio: "909/1475",
     hero: {
       src: "/public/shots/cf-page-home.webp",
       ratio: "909/1475",
-      url: "cnrs-flux.simon256px.deno.net",
+      url: "flux.simoncourtois.com",
     },
     stage: {
       bg: "#0a100c",
@@ -262,12 +262,12 @@ const projects = [
       {
         title: "Colour carries the source type",
         body:
-          "Each kind of source has its own pip colour — white for national, cyan for media, green for institutes, yellow for regional delegations. Reading provenance takes no legend and no second line of text.",
+          "Each kind of source has its own pip colour — white for national, cyan for media, green for institutes. Reading provenance takes no legend and no second line of text.",
       },
       {
         title: "Server-rendered first, interactive after",
         body:
-          "The first 24 articles come straight out of Deno KV during server rendering. The API is only queried once a filter changes, with debounced search and cancellable requests, so the page is useful before any JavaScript runs.",
+          "The first 24 articles come straight out of SQLite during server rendering. The API is only queried once a filter changes, with debounced search and cancellable requests, so the page is useful before any JavaScript runs.",
       },
       {
         title: "Deduplication belongs in the key",
@@ -284,7 +284,7 @@ const projects = [
       "Dark terminal design system, self-hosted type, no front-end dependency",
       "Article card with typographic fallback tile",
       "Search console: full-text query, five facets, debounced",
-      "Sources dashboard: 44 feeds, collection status and volumes",
+      "Sources dashboard: feeds, collection status and volumes",
       "Hono API: articles, sources, stats, manual collection",
     ],
     tiles: [
@@ -306,7 +306,7 @@ const projects = [
         label: "Sources dashboard",
         src: "/public/shots/cf-page-sources.webp",
         ratio: "909/937",
-        url: "cnrs-flux.simon256px.deno.net/sources",
+        url: "flux.simoncourtois.com/sources",
         bg: "#0a100c",
         raised: false,
       },
