@@ -578,7 +578,7 @@ export default projects.map((project, index) => {
     ...project,
     slug: slugify(project.name),
     num: ordinal(index),
-    url: `/work/${slugify(project.name)}.html`,
+    url: `/en/work/${slugify(project.name)}.html`,
     // Screens get the window chrome; photography opts out with framed: false.
     framed: project.framed !== false,
     image: {
@@ -615,6 +615,6 @@ export default projects.map((project, index) => {
       num: ordinal(i),
     })),
     nextName: next.name,
-    nextUrl: `/work/${slugify(next.name)}.html`,
+    nextUrl: `/en/work/${slugify(next.name)}.html`,
   };
 });

@@ -56,18 +56,15 @@ cpSync(join(SRC_DIR, "js"), join(OUT_DIR, "js"), { recursive: true });
 cpSync(join(SRC_DIR, "fonts"), join(OUT_DIR, "fonts"), { recursive: true });
 cpSync(join(SRC_DIR, "public"), join(OUT_DIR, "public"), { recursive: true });
 
+const PAGES = ["index", "work", "services", "about", "contact"] as const;
+const frPath = (p: string) => (p === "index" ? "/" : "/" + p + ".html");
+const enPath = (p: string) => (p === "index" ? "/en/" : "/en/" + p + ".html");
+
+// Français par défaut à la racine, anglais sous /en/.
 const staticPages: [string, string, Record<string, unknown>][] = [
-  ["index.vto", "index.html", { lang: "en", enUrl: "/", frUrl: "/fr/" }],
-  ["work.vto", "work.html", { lang: "en", enUrl: "/work.html", frUrl: "/fr/work.html" }],
-  ["services.vto", "services.html", { lang: "en", enUrl: "/services.html", frUrl: "/fr/services.html" }],
-  ["about.vto", "about.html", { lang: "en", enUrl: "/about.html", frUrl: "/fr/about.html" }],
-  ["contact.vto", "contact.html", { lang: "en", enUrl: "/contact.html", frUrl: "/fr/contact.html" }],
-  ["404.vto", "404.html", { lang: "en", enUrl: "/", frUrl: "/fr/" }],
-  ["fr/index.vto", "fr/index.html", { lang: "fr", enUrl: "/", frUrl: "/fr/" }],
-  ["fr/work.vto", "fr/work.html", { lang: "fr", enUrl: "/work.html", frUrl: "/fr/work.html" }],
-  ["fr/services.vto", "fr/services.html", { lang: "fr", enUrl: "/services.html", frUrl: "/fr/services.html" }],
-  ["fr/about.vto", "fr/about.html", { lang: "fr", enUrl: "/about.html", frUrl: "/fr/about.html" }],
-  ["fr/contact.vto", "fr/contact.html", { lang: "fr", enUrl: "/contact.html", frUrl: "/fr/contact.html" }],
+  ...PAGES.map((p): [string, string, Record<string, unknown>] => [p + ".vto", p + ".html", { lang: "fr", enUrl: enPath(p), frUrl: frPath(p) }]),
+  ...PAGES.map((p): [string, string, Record<string, unknown>] => ["en/" + p + ".vto", "en/" + p + ".html", { lang: "en", enUrl: enPath(p), frUrl: frPath(p) }]),
+  ["404.vto", "404.html", { lang: "fr" }],
 ];
 
 for (const [srcFile, outFile, defaults] of staticPages) {
@@ -85,7 +82,7 @@ for (const project of projects) {
     ...caseParsed.data,
     lang: "en",
     enUrl: project.url,
-    frUrl: "/fr/work.html",
+    frUrl: "/work.html",
     url: project.url,
     title: `${project.name} — Nocturea`,
     description: project.summary,
@@ -95,5 +92,15 @@ for (const project of projects) {
   writeOut(project.url, html);
 }
 
+
+// Anciennes adresses : /fr/* (ancien français) et /work/<slug>.html (ancienne étude de cas anglaise)
+// restent valides grâce à de minuscules pages de redirection (meta refresh + canonical, sans script).
+function redirectStub(to: string): string {
+  const abs = "https://nocturea.com" + to;
+  return "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Redirection — Nocturea</title>\n<meta name=\"robots\" content=\"noindex\" />\n<link rel=\"canonical\" href=\"" + abs + "\" />\n<meta http-equiv=\"refresh\" content=\"0; url=" + to + "\" />\n</head>\n<body>\n<p><a href=\"" + to + "\">Redirection vers " + abs + "</a></p>\n</body>\n</html>\n";
+}
+for (const p of PAGES) writeOut("fr/" + p + ".html", redirectStub(frPath(p)));
+for (const project of projects) writeOut("work/" + project.slug + ".html", redirectStub(project.url));
+
 const ms = (performance.now() - t0).toFixed(1);
-console.log(`Built ${staticPages.length} pages + ${projects.length} case studies into _site/ in ${ms} ms`);
+console.log(`Built ${staticPages.length} pages + redirections + ${projects.length} case studies into _site/ in ${ms} ms`);

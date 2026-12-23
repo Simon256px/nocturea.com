@@ -1,12 +1,15 @@
 ---
-title: "Work — Nocturea"
-description: "Five projects: a studio site, a desktop reading app, a scientific-news aggregator, a mark with its guidelines and a festival site."
+title: "Projets — Nocturea"
+description: "Cinq projets : un site de studio, une application de lecture, un agrégateur scientifique, une identité complète et un site de festival."
 active: work
+lang: fr
+enUrl: /en/work.html
+frUrl: /work.html
 ---
 <section class="wrap page-hero fade d-15">
-  <div class="kicker">( 02 ) — WORK</div>
-  <h1>Five projects, each one started on a blank page.</h1>
-  <p class="lead">Websites, apps and identities — designed and built end to end. Hover a row to see the work; open it to read why it looks the way it does.</p>
+  <div class="kicker">( 02 ) — PROJETS</div>
+  <h1>Cinq projets, chacun commencé sur une page blanche.</h1>
+  <p class="lead">Sites web, applications et identités — conçus et développés de bout en bout. Survolez une ligne pour voir le projet ; ouvrez l'étude de cas (en anglais) pour lire les choix derrière chaque détail.</p>
 </section>
 
 <section class="wrap work-layout">
@@ -26,10 +29,6 @@ active: work
   <aside class="work-aside" aria-hidden="true">
     {{- for project of projects }}
     <div class="work-preview">
-      {{# Every preview is framed, whatever the project's `framed` setting —
-          that flag governs the case study, where a photograph must not be
-          dressed as a screenshot. --stage-bg mattes a contained shot in the
-          project's own colour. #}}
       <div class="frame frame--soft" style="--stage-bg:{{ project.stage.bg }}">
         <div class="frame__bar">
           <span class="frame__dot"></span>

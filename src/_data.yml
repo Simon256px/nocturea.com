@@ -6,34 +6,34 @@ ogImage: ""
 
 copyright: "© 2020 – 2027 Nocturea"
 
-assetVersion: "2026-12-23b"
+assetVersion: "2026-12-23c"
 
 nav:
   - key: work
     label: Work
-    url: /work.html
+    url: /en/work.html
   - key: services
     label: Services
-    url: /services.html
+    url: /en/services.html
   - key: about
     label: About
-    url: /about.html
+    url: /en/about.html
   - key: contact
     label: Contact
-    url: /contact.html
+    url: /en/contact.html
     cta: true
 
 navFr:
   - key: work
     label: Projets
-    url: /fr/work.html
+    url: /work.html
   - key: services
     label: Services
-    url: /fr/services.html
+    url: /services.html
   - key: about
     label: À propos
-    url: /fr/about.html
+    url: /about.html
   - key: contact
     label: Contact
-    url: /fr/contact.html
+    url: /contact.html
     cta: true

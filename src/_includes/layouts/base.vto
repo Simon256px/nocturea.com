@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ lang ?? "en" }}">
+<html lang="{{ lang ?? "fr" }}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,7 +9,8 @@
   {{- if enUrl && frUrl }}
   <link rel="alternate" hreflang="en" href="https://nocturea.com{{ enUrl }}" />
   <link rel="alternate" hreflang="fr" href="https://nocturea.com{{ frUrl }}" />
-  <link rel="alternate" hreflang="x-default" href="https://nocturea.com{{ enUrl }}" />
+  <link rel="alternate" hreflang="x-default" href="https://nocturea.com{{ frUrl }}" />
+  <link rel="canonical" href="https://nocturea.com{{ lang === "fr" ? frUrl : enUrl }}" />
   {{- /if }}
   <meta property="og:title" content="{{ title }}" />
   <meta property="og:description" content="{{ description }}" />
@@ -25,7 +26,7 @@
 </head>
 <body>
   {{- set activeNav = lang === "fr" ? navFr : nav }}
-  {{- set homeUrl = lang === "fr" ? "/fr/" : "/index.html" }}
+  {{- set homeUrl = lang === "fr" ? "/" : "/en/" }}
   <a href="#main-content" class="skip-link">{{ lang === "fr" ? "Aller au contenu" : "Skip to content" }}</a>
   <div class="bg bg--{{ bgVariant ?? "journal" }}" aria-hidden="true">
     <canvas id="bg-canvas" data-blur="16" data-speed="1" data-opacity="{{ bgOpacity ?? 0.6 }}"></canvas>
@@ -54,7 +55,7 @@
         <a href="{{ enUrl }}"{{ if lang !== "fr" }} class="active" aria-current="true"{{ /if }} hreflang="en" lang="en">EN</a>
       </span>
       {{- /if }}
-      <span class="clock">FR — <span class="js-clock">··:··:··</span></span>
+      <span class="clock">PARIS — <span class="js-clock">··:··:··</span></span>
     </div>
   </header>
 

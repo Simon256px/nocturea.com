@@ -54,18 +54,22 @@ src/
     layouts/
       base.vto      The page shell: head, header, footer
       case.vto      The case study template
-  index.vto         Home
-  work.vto          Project list
-  services.vto      Services and prices
-  about.vto         About
-  contact.vto       Contact form (posts to Formspree)
-  404.vto           Not found
-  fr/               French pages, built from the same layouts
+  index.vto         Accueil (français, servi à la racine /)
+  work.vto          Projets
+  services.vto      Services et tarifs
+  about.vto         À propos
+  contact.vto       Contact (formulaire Formspree)
+  404.vto           Page introuvable
+  en/               English pages (served under /en/), same layouts
   styles.css        All styles
   js/, fonts/       Browser scripts and self-hosted fonts
   public/           Static files, copied as-is
 _site/              Build output. Generated: never edit, never commit.
 ```
+
+## Languages
+
+French is the default language and lives at the site root (`/`, `/work.html`, …); English lives under `/en/`. The language switch and the `hreflang` / canonical tags are driven by `enUrl` and `frUrl` in `build.ts`. Case studies are English only (`/en/work/<slug>.html`). Old `/fr/*.html` and `/work/<slug>.html` addresses are kept as tiny meta-refresh redirects.
 
 ## Editing
 
@@ -84,7 +88,7 @@ every page. The same `nav` list renders both the header and the footer.
 
 **Projects** — edit `src/_data/projects.js`, one object per project. A new entry
 adds a row to `/work.html`, a card on the home page (first three only) and a
-case study at `/work/<slug>.html`; nothing else needs touching.
+case study at `/en/work/<slug>.html`; nothing else needs touching.
 
 Project media live in `src/public/shots` as WebP. Flat UI captures go out
 lossless, which beats both PNG and lossy WebP and leaves type untouched:
