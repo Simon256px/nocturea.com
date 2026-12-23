@@ -3,9 +3,11 @@
 > The website of Nocturea, an independent design studio. Static, and ships zero
 > JavaScript.
 
-Built with [Lume](https://lume.land) on [Deno](https://deno.com). Every page is
-plain HTML and CSS, generated ahead of time; even the hover previews on the work
-page are CSS-only.
+Built with [Bun](https://bun.sh) 1.5 and [Vento](https://vento.js.org)
+(`ventojs`), through a single `build.ts` script. Every page is plain HTML and
+CSS, generated ahead of time; even the hover previews on the work page are
+CSS-only. The only third-party service is [Formspree](https://formspree.io),
+which receives the contact form.
 
 ## Contents
 
@@ -20,24 +22,30 @@ page are CSS-only.
 
 ## Getting started
 
-Requires Deno 2.7 or later (`deno --version`).
+Requires Bun 1.5 or later (`bun --version`).
 
 ```sh
 git clone https://github.com/Simon256px/nocturea.com.git
 cd nocturea.com
-deno task serve
+bun install
+bun run build
 ```
 
-| Command           | What it does                                         |
-| ----------------- | ---------------------------------------------------- |
-| `deno task serve` | Dev server on http://localhost:3000 with live reload |
-| `deno task build` | Build the production site into `_site/`              |
+| Command         | What it does                                  |
+| --------------- | --------------------------------------------- |
+| `bun install`   | Installs the only dependency, `ventojs`       |
+| `bun run build` | Builds the production site into `_site/`      |
+
+The build takes a few milliseconds and rewrites `_site/` from scratch. There is
+no bundled dev server: open `_site/` with any static file server, for instance
+`bunx serve _site`, and re-run `bun run build` after each change.
 
 ## Layout
 
 ```
-_config.ts          Lume config (src, output, prettyUrls, dev server)
-deno.json           Deno tasks, imports, permissions
+build.ts            Static build: Vento templates, front matter, _site/
+package.json        Bun scripts and the `ventojs` dependency
+bun.lock            Locked dependencies (CI installs with --frozen-lockfile)
 src/
   _data.yml         Nav, footer, copyright, OG image: shared by every page
   _data/
@@ -50,9 +58,9 @@ src/
   work.vto          Project list
   services.vto      Services and prices
   about.vto         About
-  contact.vto       Contact form
+  contact.vto       Contact form (posts to Formspree)
   404.vto           Not found
-  case.page.js      Generates /work/<slug>.html, one per project
+  case.page.js      Leftover from the Lume era, not used by build.ts
   global.css        All styles
   public/           Static files, copied as-is
 _site/              Build output. Generated: never edit, never commit.
@@ -124,23 +132,33 @@ column never resizes.
 
 ## URLs
 
-`prettyUrls` is deliberately off in `_config.ts`, so pages build to
-`/about.html`, not `/about/`. Case studies are the one nested path,
+Pretty URLs are deliberately off: `build.ts` writes `/about.html`, not
+`/about/index.html`. Case studies are the one nested path,
 `/work/<slug>.html`.
 
 ## Deploying
 
 Production is nginx on Fedora serving the static files from `/srv/nocturea`; no
-Deno process runs on the server.
+Bun process runs on the server.
+
+Every push to `main` deploys automatically through GitHub Actions
+([`deploy.yml`](.github/workflows/deploy.yml)): checkout, `bun install
+--frozen-lockfile`, `bun run build`, then `rsync --delete` of `_site/` to the
+server over SSH. The workflow can also be re-run by hand from the Actions tab
+(`workflow_dispatch`). It reads its SSH credentials from the repository secrets
+`VPS_SSH_KEY`, `VPS_HOST` and `VPS_USER`.
+
+To deploy by hand instead:
 
 ```sh
-deno task build
+bun run build
 rsync -avz --delete --rsync-path="sudo rsync" _site/ <server>:/srv/nocturea/
 ssh <server> 'sudo chcon -R -t httpd_sys_content_t /srv/nocturea'
 ```
 
-The `chcon` is not optional: SELinux is enforcing, and files arriving without
-the `httpd_sys_content_t` label make nginx return 404 on every page.
+SELinux is enforcing: files that reach `/srv/nocturea` without the
+`httpd_sys_content_t` label make nginx return 404 on every page. If that ever
+happens, the `chcon` above fixes it.
 
 `nginx.conf.example` is a proposal: it adds caching and gzip that the live vhost
 does not have, and assumes a `/var/www` root. Reconcile the two before copying
@@ -154,3 +172,4 @@ If you like the studio's work, you can support it at
 ## License
 
 The site's code is released under the [MIT License](LICENSE).
+
