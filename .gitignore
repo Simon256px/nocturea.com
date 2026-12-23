@@ -1,11 +1,9 @@
-# Lume build output - regenerate with `deno task build`
+# Build output - regenerate with `bun run build`
 _site/
 
-# Deno
-.deno/
-deno.lock
+# Dependencies
+node_modules/
 
 # OS
 .DS_Store
 Thumbs.db
-node_modules/

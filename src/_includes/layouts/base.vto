@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang ?? "en" }}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}" />
   <meta name="theme-color" content="#0A0A0C" />
+  {{- if enUrl && frUrl }}
+  <link rel="alternate" hreflang="en" href="https://nocturea.com{{ enUrl }}" />
+  <link rel="alternate" hreflang="fr" href="https://nocturea.com{{ frUrl }}" />
+  <link rel="alternate" hreflang="x-default" href="https://nocturea.com{{ enUrl }}" />
+  {{- /if }}
   <meta property="og:title" content="{{ title }}" />
   <meta property="og:description" content="{{ description }}" />
   {{- if ogImage }}
@@ -19,7 +24,9 @@
   <link rel="stylesheet" href="/styles.css?v={{ assetVersion }}" />
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  {{- set activeNav = lang === "fr" ? navFr : nav }}
+  {{- set homeUrl = lang === "fr" ? "/fr/" : "/index.html" }}
+  <a href="#main-content" class="skip-link">{{ lang === "fr" ? "Aller au contenu" : "Skip to content" }}</a>
   <div class="bg bg--{{ bgVariant ?? "journal" }}" aria-hidden="true">
     <canvas id="bg-canvas" data-blur="16" data-speed="1" data-opacity="{{ bgOpacity ?? 0.6 }}"></canvas>
     <div class="veil-a"></div>
@@ -28,18 +35,25 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
-    <a href="/index.html" class="brand">
+    <a href="{{ homeUrl }}" class="brand">
       <img src="/public/external/nocturea-mark.svg?v={{ assetVersion }}" alt="" width="18" height="18" class="brand-mark" />
       <span>NOCTUREA <span class="brand-sep brand-year">— ©2026</span></span>
     </a>
-    <nav aria-label="Main">
-      {{- for item of nav }}
+    <nav aria-label="{{ lang === "fr" ? "Navigation principale" : "Main" }}">
+      {{- for item of activeNav }}
       {{- set cls = [item.cta ? "cta" : null, item.key === active ? "active" : null].filter(Boolean).join(" ") }}
       <a href="{{ item.url }}"{{ if cls }} class="{{ cls }}"{{ /if }}{{ if item.key === active }} aria-current="page"{{ /if }}>{{ item.label }}</a>
       {{- /for }}
-      <a href="https://simoncourtois.com/" target="_blank" rel="noopener" class="nav-extra">SIMON COURTOIS ↗</a>
+      <a href="https://simoncourtois.com/{{ if lang !== "fr" }}en/{{ /if }}" target="_blank" rel="noopener" class="nav-extra">SIMON COURTOIS ↗</a>
     </nav>
     <div class="right">
+      {{- if enUrl && frUrl }}
+      <span class="lang-switch" aria-label="{{ lang === "fr" ? "Langue" : "Language" }}">
+        <a href="{{ frUrl }}"{{ if lang === "fr" }} class="active" aria-current="true"{{ /if }} hreflang="fr" lang="fr">FR</a>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a href="{{ enUrl }}"{{ if lang !== "fr" }} class="active" aria-current="true"{{ /if }} hreflang="en" lang="en">EN</a>
+      </span>
+      {{- /if }}
       <span class="clock">FR — <span class="js-clock">··:··:··</span></span>
     </div>
   </header>
@@ -52,14 +66,14 @@
     <div class="footer-left">
       <span>{{ copyright }}</span>
       <span class="footer-sep">·</span>
-      <a href="https://simoncourtois.com/" target="_blank" rel="noopener">SIMON COURTOIS ↗</a>
+      <a href="https://simoncourtois.com/{{ if lang !== "fr" }}en/{{ /if }}" target="_blank" rel="noopener">SIMON COURTOIS ↗</a>
     </div>
-    <nav class="socials" aria-label="Footer">
-      {{- for item of nav }}
+    <nav class="socials" aria-label="{{ lang === "fr" ? "Pied de page" : "Footer" }}">
+      {{- for item of activeNav }}
       <a href="{{ item.url }}">{{ item.label }}</a>
       {{- /for }}
     </nav>
-    <span class="top-link"><a href="#" id="to-top">TOP ↑</a></span>
+    <span class="top-link"><a href="#" id="to-top">{{ lang === "fr" ? "HAUT ↑" : "TOP ↑" }}</a></span>
   </footer>
 
   <script type="module" src="/js/site.js"></script>

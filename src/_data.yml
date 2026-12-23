@@ -2,19 +2,12 @@
 # so the nav, footer and copyright live in exactly one place.
 layout: layouts/base.vto
 
-# No share image. Until a replacement is exported, previews fall back to title
-# and description alone — set this to an absolute URL and the og:image and
-# large Twitter card come back on their own.
 ogImage: ""
 
 copyright: "© 2020 – 2027 Nocturea"
 
-# Cache buster for the stylesheet and the mark, which keep the same filename
-# every time their contents change. Bump it whenever styles.css or
-# nocturea-mark.svg changes.
-assetVersion: "2026-12-23a"
+assetVersion: "2026-12-23b"
 
-# Drives both the header nav and the footer links.
 nav:
   - key: work
     label: Work
@@ -28,4 +21,19 @@ nav:
   - key: contact
     label: Contact
     url: /contact.html
+    cta: true
+
+navFr:
+  - key: work
+    label: Projets
+    url: /fr/work.html
+  - key: services
+    label: Services
+    url: /fr/services.html
+  - key: about
+    label: À propos
+    url: /fr/about.html
+  - key: contact
+    label: Contact
+    url: /fr/contact.html
     cta: true

@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "bun run build.ts",
-    "serve": "bun run serve.ts",
-    "dev": "bun run build.ts && bun run serve.ts"
+    "serve": "bunx serve _site",
+    "dev": "bun run build.ts && bunx serve _site"
   },
   "devDependencies": {
     "ventojs": "^1.13.3"

@@ -2,7 +2,7 @@
    Nocturea — nocturea.com (Version 2)
    Même système de design que simoncourtois.com-v2 :
    Nuit (#0A0A0C) uniquement · accent #D84122 · JetBrains Mono + sans éditorial.
-   Statique : Deno + Lume + CSS/JS natif.
+   Statique : Bun + Vento + CSS/JS natif.
    ============================================================ */
 
 @font-face {
@@ -1089,3 +1089,29 @@ a:hover { color: var(--accent-hover); }
 .error-page { min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--header-h) + 48px) 96px; }
 .error-page h1 { font-size: clamp(32px, 5vw, 56px); margin: 16px 0 20px; }
 .error-page .lead { margin-bottom: 32px; }
+
+
+/* ---- Language switch (FR / EN) ---------------------------- */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.lang-switch a {
+  color: var(--ink-muted);
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+}
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.lang-switch .lang-sep {
+  color: var(--ink-muted);
+  opacity: 0.45;
+}

@@ -1,0 +1,47 @@
+---
+title: "Projets — Nocturea"
+description: "Cinq projets : un site de studio, une application de lecture, un agrégateur scientifique, une identité complète et un site de festival."
+active: work
+lang: fr
+enUrl: /work.html
+frUrl: /fr/work.html
+---
+<section class="wrap page-hero fade d-15">
+  <div class="kicker">( 02 ) — PROJETS</div>
+  <h1>Cinq projets, chacun commencé sur une page blanche.</h1>
+  <p class="lead">Sites web, applications et identités — conçus et développés de bout en bout. Survolez une ligne pour voir le projet ; ouvrez l'étude de cas (en anglais) pour lire les choix derrière chaque détail.</p>
+</section>
+
+<section class="wrap work-layout">
+  <div class="work-list">
+    {{- for project of projects }}
+    <a href="{{ project.url }}" class="work-row">
+      <span class="work-row__num">{{ project.num }}</span>
+      <span>
+        <span class="work-row__name">{{ project.name }}</span>
+        <span class="work-row__line">{{ project.kind }} — {{ project.client }}</span>
+      </span>
+      <span class="work-row__year">{{ project.year }}</span>
+    </a>
+    {{- /for }}
+  </div>
+
+  <aside class="work-aside" aria-hidden="true">
+    {{- for project of projects }}
+    <div class="work-preview">
+      <div class="frame frame--soft" style="--stage-bg:{{ project.stage.bg }}">
+        <div class="frame__bar">
+          <span class="frame__dot"></span>
+          <span class="frame__dot"></span>
+          <span class="frame__dot"></span>
+        </div>
+        <img src="{{ project.image.src }}" width="{{ project.image.w }}" height="{{ project.image.h }}"
+             alt="" loading="lazy" style="--shot-pos:{{ project.image.position }}"
+             class="preview-img preview-img--{{ project.image.fit }}" />
+      </div>
+      <p class="work-preview__name">{{ project.name }}</p>
+      <p class="body">{{ project.summary }}</p>
+    </div>
+    {{- /for }}
+  </aside>
+</section>

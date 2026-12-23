@@ -56,19 +56,24 @@ cpSync(join(SRC_DIR, "js"), join(OUT_DIR, "js"), { recursive: true });
 cpSync(join(SRC_DIR, "fonts"), join(OUT_DIR, "fonts"), { recursive: true });
 cpSync(join(SRC_DIR, "public"), join(OUT_DIR, "public"), { recursive: true });
 
-const staticPages = [
-  ["index.vto", "index.html"],
-  ["work.vto", "work.html"],
-  ["services.vto", "services.html"],
-  ["about.vto", "about.html"],
-  ["contact.vto", "contact.html"],
-  ["404.vto", "404.html"],
+const staticPages: [string, string, Record<string, unknown>][] = [
+  ["index.vto", "index.html", { lang: "en", enUrl: "/", frUrl: "/fr/" }],
+  ["work.vto", "work.html", { lang: "en", enUrl: "/work.html", frUrl: "/fr/work.html" }],
+  ["services.vto", "services.html", { lang: "en", enUrl: "/services.html", frUrl: "/fr/services.html" }],
+  ["about.vto", "about.html", { lang: "en", enUrl: "/about.html", frUrl: "/fr/about.html" }],
+  ["contact.vto", "contact.html", { lang: "en", enUrl: "/contact.html", frUrl: "/fr/contact.html" }],
+  ["404.vto", "404.html", { lang: "en", enUrl: "/", frUrl: "/fr/" }],
+  ["fr/index.vto", "fr/index.html", { lang: "fr", enUrl: "/", frUrl: "/fr/" }],
+  ["fr/work.vto", "fr/work.html", { lang: "fr", enUrl: "/work.html", frUrl: "/fr/work.html" }],
+  ["fr/services.vto", "fr/services.html", { lang: "fr", enUrl: "/services.html", frUrl: "/fr/services.html" }],
+  ["fr/about.vto", "fr/about.html", { lang: "fr", enUrl: "/about.html", frUrl: "/fr/about.html" }],
+  ["fr/contact.vto", "fr/contact.html", { lang: "fr", enUrl: "/contact.html", frUrl: "/fr/contact.html" }],
 ];
 
-for (const [srcFile, outFile] of staticPages) {
+for (const [srcFile, outFile, defaults] of staticPages) {
   const raw = readFileSync(join(SRC_DIR, srcFile), "utf8");
   const { data, body } = parseFrontmatter(raw);
-  const html = await renderWithLayouts(body, data);
+  const html = await renderWithLayouts(body, { ...defaults, ...data });
   writeOut(outFile, html);
 }
 
@@ -78,6 +83,9 @@ const caseParsed = parseFrontmatter(caseLayoutRaw);
 for (const project of projects) {
   const html = await renderWithLayouts(caseParsed.body, {
     ...caseParsed.data,
+    lang: "en",
+    enUrl: project.url,
+    frUrl: "/fr/work.html",
     url: project.url,
     title: `${project.name} — Nocturea`,
     description: project.summary,
