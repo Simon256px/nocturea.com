@@ -2,6 +2,7 @@
 title: "Contact — Nocturea"
 description: "Three questions — the project, the deadline, the budget — and a written reply within two working days from the person who would do the work."
 active: contact
+extraScript: /js/contact.js
 ---
 <section class="wrap page-hero fade d-15">
   <div class="kicker">( 05 ) — CONTACT</div>
@@ -10,7 +11,12 @@ active: contact
 </section>
 
 <section class="wrap contact-layout">
-  <form class="form" method="POST" action="https://formspree.io/f/xgojappg">
+  <form class="form" id="contact-form" method="POST" action="/api/contact" data-site="nocturea" data-lang="en">
+    <input type="hidden" name="site" value="nocturea" />
+    <div class="hp-field" aria-hidden="true">
+      <label for="noc-website">Website</label>
+      <input id="noc-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
     <div class="grid-2">
       <div class="field">
         <label for="noc-name">Name</label>
@@ -50,6 +56,8 @@ active: contact
         </select>
       </div>
     </div>
+
+    <p class="form__status" id="form-status" role="status" aria-live="polite" hidden></p>
 
     <div class="form__foot">
       <span class="form__note">Your details are used to reply and nothing else.</span>

@@ -6,7 +6,7 @@
 Built with [Bun](https://bun.sh) 1.5 and [Vento](https://vento.js.org)
 (`ventojs`), through a single `build.ts` script. Every page is plain HTML and
 CSS, generated ahead of time; even the hover previews on the work page are
-CSS-only. The only third-party service is [Formspree](https://formspree.io),
+CSS-only, with a self-hosted Bun SMTP contact endpoint (/api/contact),
 which receives the contact form.
 
 ## Contents
@@ -58,7 +58,7 @@ src/
   work.vto          Projets
   services.vto      Services et tarifs
   about.vto         À propos
-  contact.vto       Contact (formulaire Formspree)
+  contact.vto       Contact (formulaire /api/contact)
   404.vto           Page introuvable
   en/               English pages (served under /en/), same layouts
   styles.css        All styles

@@ -5,6 +5,7 @@ active: contact
 lang: fr
 enUrl: /en/contact.html
 frUrl: /contact.html
+extraScript: /js/contact.js
 ---
 <section class="wrap page-hero fade d-15">
   <div class="kicker">( 05 ) — CONTACT</div>
@@ -13,7 +14,12 @@ frUrl: /contact.html
 </section>
 
 <section class="wrap contact-layout">
-  <form class="form" method="POST" action="https://formspree.io/f/xgojappg">
+  <form class="form" id="contact-form" method="POST" action="/api/contact" data-site="nocturea" data-lang="fr">
+    <input type="hidden" name="site" value="nocturea" />
+    <div class="hp-field" aria-hidden="true">
+      <label for="noc-website">Site web</label>
+      <input id="noc-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
     <div class="grid-2">
       <div class="field">
         <label for="noc-name">Nom</label>
@@ -53,6 +59,8 @@ frUrl: /contact.html
         </select>
       </div>
     </div>
+
+    <p class="form__status" id="form-status" role="status" aria-live="polite" hidden></p>
 
     <div class="form__foot">
       <span class="form__note">Vos coordonnées servent uniquement à vous répondre.</span>
