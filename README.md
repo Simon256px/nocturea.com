@@ -69,7 +69,7 @@ _site/              Build output. Generated: never edit, never commit.
 
 ## Languages
 
-French is the default language and lives at the site root (`/`, `/work.html`, …); English lives under `/en/`. The language switch and the `hreflang` / canonical tags are driven by `enUrl` and `frUrl` in `build.ts`. Case studies are English only (`/en/work/<slug>.html`). Old `/fr/*.html` and `/work/<slug>.html` addresses are kept as tiny meta-refresh redirects.
+French is the default language and lives at the site root (`/`, `/work.html`, …); English lives under `/en/`. The language switch and the `hreflang` / canonical tags are driven by `enUrl` and `frUrl` in `build.ts`. Each case study has a French address (`/work/<slug>.html`) and an English address (`/en/work/<slug>.html`). French copy lives in `src/_data/projects.fr.js`. Old `/fr/*.html` addresses are kept as tiny meta-refresh redirects.
 
 ## Editing
 
@@ -86,9 +86,10 @@ front matter:
 **Nav, footer or copyright year** — edit `src/_data.yml` once; it applies to
 every page. The same `nav` list renders both the header and the footer.
 
-**Projects** — edit `src/_data/projects.js`, one object per project. A new entry
-adds a row to `/work.html`, a card on the home page (first three only) and a
-case study at `/en/work/<slug>.html`; nothing else needs touching.
+**Projects** — edit `src/_data/projects.js`, one object per project, and the
+matching French entry in `src/_data/projects.fr.js`. A new entry adds a row to
+`/work.html` and `/en/work.html`, a card on the home page (first three only) and
+a case study at `/work/<slug>.html` and `/en/work/<slug>.html`.
 
 Project media live in `src/public/shots` as WebP. Flat UI captures go out
 lossless, which beats both PNG and lossy WebP and leaves type untouched:
@@ -139,7 +140,7 @@ column never resizes.
 
 Pretty URLs are deliberately off: `build.ts` writes `/about.html`, not
 `/about/index.html`. Case studies are the one nested path,
-`/work/<slug>.html`.
+`/work/<slug>.html` in French and `/en/work/<slug>.html` in English.
 
 ## Deploying
 
