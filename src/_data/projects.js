@@ -408,6 +408,9 @@ const projects = [
       "The studio's own identity and site: a night ground, one red accent, a particle wordmark, and a static build that presents the offer without a template.",
     context:
       "Nocturea is an independent studio for websites and visual identities. The current site replaces an earlier Minecraft-facing version whose green module grid no longer matched the work. The rebuild keeps the mark — a dome, a quarter and a spark — and puts it on a night ground with one red accent. French is served at the root, English under /en/. The production output is static files from Bun and Vento; the contact form posts to a self-hosted endpoint. The identity guidelines that used to sit as a separate project now live here, because a studio site and its mark are one system.",
+    // The live site paints a particle field and a constellation behind every
+    // page. Lossless WebP has nothing to exploit in that noise: the home shot
+    // alone was 1.1 MB. These five captures go out lossy at quality 92.
     image: "/public/shots/noc-home.webp",
     imageRatio: "1600/1000",
     hero: {
@@ -535,6 +538,9 @@ const projects = [
       "A scientific-news aggregator that collects 22 public RSS feeds from 20 organisations every thirty minutes and makes several thousand articles searchable in one night console.",
     context:
       "Research news in France is scattered across institutional feeds and science media — CNRS Le Journal, Inserm, CEA, CERN, ESA, Futura, The Conversation, Reporterre, Vert and others — each with its own site and none with a shared index. CNRS//FLUX collects 22 public feeds from 20 organisations on a thirty-minute schedule, deduplicates them in SQLite, and serves one searchable list. The current interface left the earlier phosphor-green terminal: it now uses the same night ground, particle title and mono labels as the studio's other recent sites, with cyan and red reserved for the wordmark. The stack remains Bun: Hono for server rendering and the API, bun:sqlite for storage, Bun.cron for the collection.",
+    // Same noise as the studio site: particle title, constellation, grain.
+    // The home and sources captures are lossy WebP at quality 92; the flatter
+    // telemetry panel stays lossless.
     image: "/public/shots/cf-home.webp",
     imageRatio: "1600/1000",
     hero: {
