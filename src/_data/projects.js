@@ -16,7 +16,7 @@
 // dark web app and a white desktop app do not sit well on the same backdrop.
 //
 // Order is commercial, not chronological. The first three cards on the home
-// page are the ones a founder, a venue or a studio should see first.
+// page are a delivered festival site, an architecture practice, and a shop.
 
 import french from "./projects.fr.js";
 
@@ -143,111 +143,6 @@ const projects = [
     ],
   },
   {
-    name: "Halle Saint-Clair",
-    client: "Concept study",
-    kind: "Identity + venue website",
-    year: "2026",
-    duration: "Concept, two weeks",
-    summary:
-      "A concept identity and site for an independent hall: the name set at poster scale, the next date on a full oxide column, and a programme where the date is the title.",
-    context:
-      "This is a concept study, not a commissioned client. The brief is the one an independent venue actually has: a former dye works in Roubaix, 140 seats, a winter of readings and seated concerts, and a visitor who needs the next date, the price and the door before anything else. The earlier, quieter draft — warm paper, a small plan, a polite table — could have belonged to any cultural template. This version treats the hall as a poster. The name is set at a scale that crops against the plan, the next evening occupies a full-height oxide column, and the six dates run as an index along the foot of the page.",
-    image: "/public/shots/hsc-home.webp",
-    imageRatio: "3200/2000",
-    hero: {
-      src: "/public/shots/hsc-home.webp",
-      ratio: "3200/2000",
-      url: "halle-saint-clair.example",
-    },
-    stage: {
-      bg: "#120e0c",
-      shadow: "0 40px 120px rgba(0, 0, 0, .65)",
-      border: "1px solid #3a2c26",
-    },
-    reasons: [
-      {
-        title: "The name is the poster",
-        body:
-          "HALLE is set large enough to collide with the plan of the nave. Saint-Clair sits under it in oxide. A venue that already has a room does not need a lyre, a spotlight or a script: the word and the plan are the mark.",
-      },
-      {
-        title: "Oxide is a column, not a highlight",
-        body:
-          "The next date occupies a full-height band of oxide red. Day, month, title, hour, price and door time stay in that column, readable before the visitor scrolls. Night is the ground. Paper is reserved for the printed sheet.",
-      },
-      {
-        title: "The date is the title",
-        body:
-          "The programme is not a calendar and not a quiet table. Each evening is a row whose date is set at the same scale as a poster numeral. The next reading takes the oxide row, so the hierarchy is the colour of the night that matters now.",
-      },
-      {
-        title: "Visit answers the last objections",
-        body:
-          "The address is set as large as the name. Tram stop, walking time, hours and access sit under it. The oxide panel states the two facts left once someone has decided to come: the cloakroom is free, and no drink is compulsory.",
-      },
-      {
-        title: "The printed sheet uses the same scale",
-        body:
-          "The reading poster keeps the oxide column, the monumental date and the same condensed face. Identity here is not a logo dropped onto a template: the sheet and the page share one system, including the phone layout.",
-      },
-    ],
-    deliverables: [
-      "Mark: hall plan and oxide slit, with a night plate",
-      "Palette: Night, Paper, Oxide, Dust",
-      "Wordmark and programme poster",
-      "Site: home, programme index, visit, and a phone layout",
-      "Written as a concept study, not a live client delivery",
-    ],
-    tiles: [
-      {
-        label: "the hall, reduced to a rectangle and a slit",
-        src: "/public/shots/hsc-mark.webp",
-        ratio: "2400/1800",
-        bg: "#120e0c",
-      },
-      {
-        label: "night, oxide, paper, dust",
-        src: "/public/shots/hsc-palette.webp",
-        ratio: "2400/1800",
-        bg: "#120e0c",
-      },
-    ],
-    gallery: [
-      {
-        label: "Programme — the date is the title",
-        src: "/public/shots/hsc-programme.webp",
-        ratio: "3200/2000",
-        url: "halle-saint-clair.example/programme",
-        bg: "#120e0c",
-        raised: false,
-      },
-      {
-        label: "Visit — the address, then the last objections",
-        src: "/public/shots/hsc-visit.webp",
-        ratio: "3200/2000",
-        url: "halle-saint-clair.example/venir",
-        bg: "#120e0c",
-        raised: true,
-      },
-      {
-        label: "Reading poster — oxide column, same scale",
-        src: "/public/shots/hsc-poster.webp",
-        ratio: "2400/1800",
-        bg: "#f3e6d2",
-        raised: false,
-        framed: false,
-      },
-      {
-        label: "Home on a phone — name, then the next date",
-        src: "/public/shots/hsc-mobile.webp",
-        ratio: "780/1688",
-        bg: "#120e0c",
-        raised: true,
-        framed: false,
-      },
-    ],
-  },
-  {
     name: "Marchal",
     client: "Concept study",
     kind: "Identity + practice website",
@@ -337,89 +232,178 @@ const projects = [
     ],
   },
   {
-    name: "Keel",
+    name: "Friperie Octave",
     client: "Concept study",
-    kind: "Identity + product landing",
+    kind: "Identity + vintage shop",
     year: "2026",
     duration: "Concept, two weeks",
     summary:
-      "A concept identity and landing page for a status console: the first screen is the incident, set as one word, with the board beside it.",
+      "A concept identity and shop for an independent friperie: each garment is a numbered piece, indexed by material, cut and decade, with a hang tag instead of a product grid.",
     context:
-      "This is a concept study, not a commissioned client. The brief is a small product team that needs a public status page and a quiet on-call board. A dark landing with a headline and a neat board still looked like a competent SaaS template. This version makes the incident the page. DOWN is set at billboard scale, the sentence under it says what is actually true, and the service board fills the rest of the first screen. Yellow marks slow. Red marks down. Nothing else is branded.",
-    image: "/public/shots/keel-home.webp",
+      "This is a concept study, not a commissioned client. The brief is a small vintage shop in Lille that sells unique pieces and refuses the look of a generic storefront: identical cards, a size filter, a lifestyle photograph. The home page opens on one garment, number 014, drawn as a flat. Its tag carries the size, the material, the year, the condition and the price. The rest of the stock is a ledger, grouped by material. Nothing is photographed from a catalogue.",
+    image: "/public/shots/octave-home.webp",
     imageRatio: "3200/2000",
     hero: {
-      src: "/public/shots/keel-home.webp",
+      src: "/public/shots/octave-home.webp",
       ratio: "3200/2000",
-      url: "keel.example",
+      url: "octave.example",
     },
     stage: {
-      bg: "#050607",
-      shadow: "0 40px 120px rgba(0, 0, 0, .65)",
-      border: "1px solid #242824",
+      bg: "#efe4d2",
+      shadow: "12px 12px 0 #6f2c34",
+      border: "1px solid #1c140e",
     },
     reasons: [
       {
-        title: "The incident is the first screen",
+        title: "A piece, not a product",
         body:
-          "The landing does not describe a dashboard that lives somewhere else. DOWN is the headline, because that is the state a customer needs. The board beside it lists every service, with up, slow and down at the same size.",
+          "The home page does not open on a grid of coats. It opens on one garment, numbered 014, because a friperie sells a single object. The flat is drawn, so the shop does not borrow a stock photograph of someone else's clothes.",
       },
       {
-        title: "Yellow means look now",
+        title: "The tag holds the facts",
         body:
-          "Yellow is reserved for a slow service and the incident kicker. Red is reserved for down. Neither colour is a brand wash. The page can show an outage without becoming a traffic light.",
+          "Size, material, decade, condition and price sit on a hang tag beside the piece. A visitor who needs to know whether a coat will fit does not hunt through a description written for a search engine.",
       },
       {
-        title: "Three surfaces, named plainly",
+        title: "The stock is an index",
         body:
-          "Public page, on-call board, quiet alerts. Each card says what the surface does and what it refuses. No icon set, no 'empower your workflow'.",
+          "The catalogue is a ledger: number, piece, size, cut, decade, price, grouped by material. Wool, cotton, leather and silk are sections, not filters hidden behind a menu. Forty-two pieces can be read without a grid.",
       },
       {
-        title: "An incident is a timeline",
+        title: "One wax colour, for the shop",
         body:
-          "Incident 184 is four lines: the health check failed, the public page changed, the rollback started, the pager was named. A status product is trusted when the history is readable, not when the illustration is clever.",
+          "Cotton is the ground, ink is the line, and a single wax red marks the name and the edge of the tag. The colour belongs to the ticket, not to a seasonal campaign.",
       },
       {
-        title: "The public page is a sentence",
+        title: "The phone keeps the same piece",
         body:
-          "status.keel.dev opens on 'All systems, except docs.' Customers do not need a chart. They need to know whether to wait or to write.",
+          "On a phone the number, the flat, the tag and the price stay in that order. The week's arrivals follow as a short list. The shop remains readable in the street, without a cart icon or a promotional banner.",
       },
     ],
     deliverables: [
-      "Wordmark and dark identity plate",
-      "Landing page where the incident and the live board share the first screen",
-      "Public status page, written as a sentence",
-      "On-call board and incident timeline",
+      "Hang-tag mark and cotton, ink and wax palette",
+      "Shop home: one numbered piece, its tag, the week's arrivals",
+      "Stock index grouped by material, with size, cut, decade and price",
+      "Piece page with measurements and a hold of forty-eight hours",
       "Written as a concept study, not a live client delivery",
     ],
     tiles: [
       {
-        label: "wordmark — a keel, one tick",
-        src: "/public/shots/keel-mark.webp",
+        label: "hang tag — each piece has its number",
+        src: "/public/shots/octave-mark.webp",
         ratio: "2400/1800",
-        bg: "#050607",
+        bg: "#e4d5c0",
       },
       {
-        label: "public page — all systems, except docs",
-        src: "/public/shots/keel-public.webp",
+        label: "piece 014 — measurements, then the price",
+        src: "/public/shots/octave-piece.webp",
         ratio: "2400/1800",
-        bg: "#050607",
+        bg: "#efe4d2",
       },
     ],
     gallery: [
       {
-        label: "Incident 184 — four lines, one open outage",
-        src: "/public/shots/keel-features.webp",
+        label: "Index — by material, then by size",
+        src: "/public/shots/octave-index.webp",
         ratio: "3200/2000",
-        url: "keel.example/incidents/184",
-        bg: "#050607",
+        url: "octave.example/index",
+        bg: "#efe4d2",
         raised: false,
       },
       {
-        label: "Home on a phone — the state, then the board",
-        src: "/public/shots/keel-mobile.webp",
+        label: "Home on a phone — the piece, then the tag",
+        src: "/public/shots/octave-mobile.webp",
         ratio: "780/1688",
-        bg: "#050607",
+        bg: "#efe4d2",
+        raised: true,
+        framed: false,
+      },
+    ],
+  },
+  {
+    name: "Lisière",
+    client: "Concept study",
+    kind: "Identity + landscape studio",
+    year: "2026",
+    duration: "Concept, two weeks",
+    summary:
+      "A concept identity and site for a landscape studio: a marsh is drawn as contours and a walk of three stations, and the same site is shown through four seasons.",
+    context:
+      "This is a concept study, not a commissioned client. The brief is a landscape studio whose work is a site, not a building. A practice that builds rooms and a studio that draws a marsh should not share a plan, a grid or a palette. Lisière opens on the Marais de la Deûle in winter: fog as the ground, moss as the ink, reed as the only line of the path. The visitor walks the bank, the reed bed and the footbridge before reading a list of projects.",
+    image: "/public/shots/lisiere-home.webp",
+    imageRatio: "3200/2000",
+    hero: {
+      src: "/public/shots/lisiere-home.webp",
+      ratio: "3200/2000",
+      url: "lisiere.example",
+    },
+    stage: {
+      bg: "#dfe4dc",
+      shadow: "0 40px 120px rgba(36, 56, 44, .28)",
+      border: "1px solid #24382c",
+    },
+    reasons: [
+      {
+        title: "The site is crossed, not framed",
+        body:
+          "The home page is a horizon, a field of contours and a path. The name of the marsh is set in italic, at the scale of a place rather than a logo. There is no facade and no floor plan: the work is the ground itself.",
+      },
+      {
+        title: "Three stations make the walk",
+        body:
+          "Bank, reed bed, footbridge. Each station says what is there and what was left alone. A landscape project is understood by moving through it, not by a gallery of finished views.",
+      },
+      {
+        title: "The seasons are the index",
+        body:
+          "The same marsh is shown four times: high water, new stems, rare shade, dry stems. The studio does not present a project as a single photograph taken on the best day.",
+      },
+      {
+        title: "Reed marks the path, and nothing else",
+        body:
+          "Moss is the ink, earth marks the bank, reed marks the walk. The palette comes from the site. It is not a brand colour laid over a neutral template.",
+      },
+      {
+        title: "The mark is a shore",
+        body:
+          "Three lines, one of them the path. The studio is named after the edge between water and ground. The mark stays a line, because a landscape practice does not need a monogram built like a building.",
+      },
+    ],
+    deliverables: [
+      "Mark: a shore reduced to three lines",
+      "Palette drawn from the site: fog, moss, earth, reed",
+      "Site home: the marsh, the path, three stations",
+      "Winter walk and a four-season plate of the same site",
+      "Written as a concept study, not a live client delivery",
+    ],
+    tiles: [
+      {
+        label: "the mark — a shore, one line",
+        src: "/public/shots/lisiere-mark.webp",
+        ratio: "2400/1800",
+        bg: "#24382c",
+      },
+      {
+        label: "the same site, four seasons",
+        src: "/public/shots/lisiere-seasons.webp",
+        ratio: "2400/1800",
+        bg: "#cfd6c8",
+      },
+    ],
+    gallery: [
+      {
+        label: "Winter walk — bank, reed bed, footbridge",
+        src: "/public/shots/lisiere-site.webp",
+        ratio: "3200/2000",
+        url: "lisiere.example/marais",
+        bg: "#24382c",
+        raised: false,
+      },
+      {
+        label: "Home on a phone — the marsh, then the three stations",
+        src: "/public/shots/lisiere-mobile.webp",
+        ratio: "780/1688",
+        bg: "#24382c",
         raised: true,
         framed: false,
       },

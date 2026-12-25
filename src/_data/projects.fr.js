@@ -72,60 +72,6 @@ export default {
     ],
   },
 
-  "halle-saint-clair": {
-    client: "Étude de concept",
-    kind: "Identité + site de lieu",
-    duration: "Concept, deux semaines",
-    summary:
-      "Une identité et un site de concept pour une halle indépendante : le nom à l'échelle d'une affiche, la prochaine date sur une colonne d'oxyde, et un programme où la date est le titre.",
-    context:
-      "Ceci est une étude de concept, pas une commande. Le brief est celui qu'un lieu indépendant a vraiment : une ancienne teinturerie à Roubaix, 140 places, un hiver de lectures et de concerts assis, et un visiteur qui a besoin de la prochaine date, du prix et de la porte avant toute autre chose. La première version, plus sage — papier chaud, petit plan, tableau poli — aurait pu appartenir à n'importe quel modèle culturel. Celle-ci traite la halle comme une affiche. Le nom est composé à une échelle qui croise le plan, la prochaine soirée occupe une colonne d'oxyde sur toute la hauteur, et les six dates courent en index au pied de la page.",
-    reasons: [
-      {
-        title: "Le nom est l'affiche",
-        body:
-          "HALLE est composé assez grand pour rencontrer le plan de la nef. Saint-Clair se place dessous, en oxyde. Un lieu qui a déjà une salle n'a besoin ni de lyre, ni de projecteur, ni de script : le mot et le plan sont la marque.",
-      },
-      {
-        title: "L'oxyde est une colonne, pas un surlignage",
-        body:
-          "La prochaine date occupe une bande d'oxyde sur toute la hauteur. Jour, mois, titre, heure, prix et heure d'ouverture restent dans cette colonne, lisibles avant que le visiteur ne fasse défiler. La nuit est le fond. Le papier est réservé à la feuille imprimée.",
-      },
-      {
-        title: "La date est le titre",
-        body:
-          "Le programme n'est ni un calendrier ni un tableau discret. Chaque soirée est une ligne dont la date est composée à l'échelle d'un chiffre d'affiche. La prochaine lecture prend la ligne d'oxyde : la hiérarchie, c'est la couleur du soir qui compte maintenant.",
-      },
-      {
-        title: "Venir répond aux dernières objections",
-        body:
-          "L'adresse est composée aussi grand que le nom. Arrêt de tram, temps de marche, horaires et accès se placent dessous. Le panneau d'oxyde dit les deux faits qui restent une fois la décision prise : le vestiaire est libre, et aucune consommation n'est obligatoire.",
-      },
-      {
-        title: "La feuille imprimée tient la même échelle",
-        body:
-          "L'affiche de lecture garde la colonne d'oxyde, la date monumentale et la même linéale condensée. L'identité n'est pas un logo posé sur un modèle : la feuille et la page partagent un système, y compris la mise en page du téléphone.",
-      },
-    ],
-    deliverables: [
-      "Marque : plan du hall et fente d'oxyde, sur plaque de nuit",
-      "Palette : Nuit, Oxyde, Papier, Poussière",
-      "Nom composé et affiche de programme",
-      "Site : accueil, index du programme, venir, et mise en page téléphone",
-      "Écrit comme une étude de concept, pas comme une livraison client",
-    ],
-    tiles: [
-      "le hall, réduit à un rectangle et une fente",
-      "nuit, oxyde, papier, poussière",
-    ],
-    gallery: [
-      "Programme — la date est le titre",
-      "Venir — l'adresse, puis les dernières objections",
-      "Affiche de lecture — colonne d'oxyde, même échelle",
-      "Accueil sur téléphone — le nom, puis la prochaine date",
-    ],
-  },
-
   marchal: {
     client: "Étude de concept",
     kind: "Identité + site de cabinet",
@@ -178,55 +124,107 @@ export default {
     ],
   },
 
-  keel: {
+  "friperie-octave": {
     client: "Étude de concept",
-    kind: "Identité + landing produit",
+    kind: "Identité + boutique vintage",
     duration: "Concept, deux semaines",
     summary:
-      "Une identité et une landing de concept pour une console de statut : le premier écran est l'incident, composé en un mot, avec le tableau à côté.",
+      "Une identité et une boutique de concept pour une friperie indépendante : chaque vêtement est une pièce numérotée, indexée par matière, coupe et décennie, avec une étiquette plutôt qu'une grille de produits.",
     context:
-      "Ceci est une étude de concept, pas une commande. Le brief est celui d'une petite équipe produit qui a besoin d'une page de statut publique et d'un tableau d'astreinte silencieux. Une landing sombre, avec un titre et un tableau propre, ressemblait encore à un modèle SaaS compétent. Cette version fait de l'incident la page. DOWN est composé à l'échelle d'un panneau, la phrase dessous dit ce qui est vrai, et le tableau des services remplit le reste du premier écran. Le jaune marque le lent. Le rouge marque l'arrêt. Rien d'autre n'est une couleur de marque.",
+      "Ceci est une étude de concept, pas une commande. Le brief est celui d'une petite friperie à Lille, qui vend des pièces uniques et refuse l'allure d'une boutique générique : cartes identiques, filtre de taille, photographie d'ambiance. L'accueil ouvre sur un vêtement, le numéro 014, dessiné à plat. Son étiquette porte la taille, la matière, l'année, l'état et le prix. Le reste du stock est un registre, groupé par matière. Rien n'est photographié depuis un catalogue.",
     reasons: [
       {
-        title: "L'incident est le premier écran",
+        title: "Une pièce, pas un produit",
         body:
-          "La landing ne décrit pas un tableau qui vivrait ailleurs. DOWN est le titre, parce que c'est l'état dont le client a besoin. Le tableau à côté liste chaque service, avec up, slow et down à la même taille.",
+          "L'accueil n'ouvre pas sur une grille de manteaux. Il ouvre sur un vêtement, numéroté 014, parce qu'une friperie vend un objet unique. Le plat est dessiné : la boutique n'emprunte pas la photographie des vêtements de quelqu'un d'autre.",
       },
       {
-        title: "Le jaune veut dire : regardez maintenant",
+        title: "L'étiquette tient les faits",
         body:
-          "Le jaune est réservé à un service lent et au bandeau d'incident. Le rouge est réservé à l'arrêt. Aucune de ces couleurs n'est un lavis de marque. La page peut montrer une panne sans devenir un feu tricolore.",
+          "Taille, matière, décennie, état et prix tiennent sur une étiquette, à côté de la pièce. Un visiteur qui veut savoir si un manteau ira n'a pas à chercher dans un texte écrit pour un moteur de recherche.",
       },
       {
-        title: "Trois surfaces, nommées simplement",
+        title: "Le stock est un index",
         body:
-          "Page publique, tableau d'astreinte, alertes silencieuses. Chaque bloc dit ce que la surface fait. Pas de jeu d'icônes, pas de promesse vague.",
+          "Le catalogue est un registre : numéro, pièce, taille, coupe, décennie, prix, groupé par matière. Laine, coton, cuir et soie sont des sections, pas des filtres cachés derrière un menu. Quarante-deux pièces se lisent sans grille.",
       },
       {
-        title: "Un incident est une chronologie",
+        title: "Une couleur de cire, pour la boutique",
         body:
-          "L'incident 184 tient en quatre lignes : le contrôle de santé a échoué, la page publique a changé, le retour arrière a commencé, l'astreinte a été nommée. Un produit de statut inspire confiance quand l'historique se lit, pas quand l'illustration est habile.",
+          "Le coton est le fond, l'encre est le trait, et un seul rouge de cire marque le nom et le bord de l'étiquette. La couleur appartient au ticket, pas à une campagne de saison.",
       },
       {
-        title: "La page publique est une phrase",
+        title: "Le téléphone garde la même pièce",
         body:
-          "status.keel.dev ouvre sur « All systems, except docs. » Les clients n'ont pas besoin d'un graphique. Ils ont besoin de savoir s'ils doivent attendre ou écrire.",
+          "Sur un téléphone, le numéro, le plat, l'étiquette et le prix restent dans cet ordre. Les arrivages de la semaine suivent en liste courte. La boutique reste lisible dans la rue, sans icône de panier ni bandeau promotionnel.",
       },
     ],
     deliverables: [
-      "Nom composé et plaque d'identité sombre",
-      "Landing où l'incident et le tableau en direct partagent le premier écran",
-      "Page de statut publique, écrite comme une phrase",
-      "Tableau d'astreinte et chronologie d'incident",
+      "Marque en étiquette, palette coton, encre et cire",
+      "Accueil de la boutique : une pièce numérotée, son étiquette, les arrivages de la semaine",
+      "Index du stock groupé par matière, avec taille, coupe, décennie et prix",
+      "Page pièce avec mesures et une réservation de quarante-huit heures",
       "Écrit comme une étude de concept, pas comme une livraison client",
     ],
     tiles: [
-      "nom composé — une quille, un trait",
-      "page publique — tous les systèmes, sauf docs",
+      "étiquette — chaque pièce a son numéro",
+      "pièce 014 — les mesures, puis le prix",
     ],
     gallery: [
-      "Incident 184 — quatre lignes, une panne ouverte",
-      "Accueil sur téléphone — l'état, puis le tableau",
+      "Index — par matière, puis par taille",
+      "Accueil sur téléphone — la pièce, puis l'étiquette",
+    ],
+  },
+
+  lisiere: {
+    client: "Étude de concept",
+    kind: "Identité + atelier de paysage",
+    duration: "Concept, deux semaines",
+    summary:
+      "Une identité et un site de concept pour un atelier de paysage : un marais est dessiné en courbes de niveau et en une marche de trois stations, et le même site est montré en quatre saisons.",
+    context:
+      "Ceci est une étude de concept, pas une commande. Le brief est celui d'un atelier de paysage dont le travail est un site, pas un bâtiment. Un cabinet qui construit des salles et un atelier qui dessine un marais ne doivent partager ni plan, ni grille, ni palette. Lisière ouvre sur le marais de la Deûle en hiver : le brouillard comme fond, la mousse comme encre, le roseau comme seul trait du chemin. Le visiteur traverse la berge, la roselière et la passerelle avant de lire une liste de projets.",
+    reasons: [
+      {
+        title: "Le site se traverse, il ne se cadre pas",
+        body:
+          "L'accueil est un horizon, un champ de courbes et un chemin. Le nom du marais est composé en italique, à l'échelle d'un lieu plutôt que d'un logo. Il n'y a ni façade ni plan d'étage : le travail, c'est le sol lui-même.",
+      },
+      {
+        title: "Trois stations font la marche",
+        body:
+          "Berge, roselière, passerelle. Chaque station dit ce qui est là et ce qui a été laissé. Un projet de paysage se comprend en le traversant, pas par une galerie de vues finies.",
+      },
+      {
+        title: "Les saisons sont l'index",
+        body:
+          "Le même marais est montré quatre fois : l'eau haute, les tiges neuves, l'ombre rare, les tiges sèches. L'atelier ne présente pas un projet comme une seule photographie prise le meilleur jour.",
+      },
+      {
+        title: "Le roseau marque le chemin, et rien d'autre",
+        body:
+          "La mousse est l'encre, la terre marque la berge, le roseau marque la marche. La palette vient du site. Ce n'est pas une couleur de marque posée sur un modèle neutre.",
+      },
+      {
+        title: "La marque est une rive",
+        body:
+          "Trois lignes, dont une est le chemin. L'atelier porte le nom du bord entre l'eau et le sol. La marque reste une ligne, parce qu'un atelier de paysage n'a pas besoin d'un monogramme construit comme un bâtiment.",
+      },
+    ],
+    deliverables: [
+      "Marque : une rive réduite à trois lignes",
+      "Palette tirée du site : brouillard, mousse, terre, roseau",
+      "Accueil du site : le marais, le chemin, trois stations",
+      "Marche d'hiver et planche des quatre saisons du même site",
+      "Écrit comme une étude de concept, pas comme une livraison client",
+    ],
+    tiles: [
+      "la marque — une rive, une ligne",
+      "le même site, quatre saisons",
+    ],
+    gallery: [
+      "Marche d'hiver — berge, roselière, passerelle",
+      "Accueil sur téléphone — le marais, puis les trois stations",
     ],
   },
 
