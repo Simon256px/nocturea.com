@@ -4,7 +4,7 @@
 > JavaScript.
 
 Built with [Bun](https://bun.sh) 1.5 and [Vento](https://vento.js.org)
-(`ventojs`), through a single `build.ts` script. Every page is plain HTML and
+(`ventojs`), through a single `build.mjs` script. Every page is plain HTML and
 CSS, generated ahead of time; even the hover previews on the work page are
 CSS-only, with a self-hosted Bun SMTP contact endpoint (/api/contact),
 which receives the contact form.
@@ -43,7 +43,7 @@ no bundled dev server: open `_site/` with any static file server, for instance
 ## Layout
 
 ```
-build.ts            Static build: Vento templates, front matter, _site/
+build.mjs           Static build: Vento templates, front matter, _site/
 package.json        Bun scripts and the `ventojs` dependency
 bun.lock            Locked dependencies (CI installs with --frozen-lockfile)
 src/
@@ -69,7 +69,7 @@ _site/              Build output. Generated: never edit, never commit.
 
 ## Languages
 
-French is the default language and lives at the site root (`/`, `/work.html`, …); English lives under `/en/`. The language switch and the `hreflang` / canonical tags are driven by `enUrl` and `frUrl` in `build.ts`. Each case study has a French address (`/work/<slug>.html`) and an English address (`/en/work/<slug>.html`). French copy lives in `src/_data/projects.fr.js`. Old `/fr/*.html` addresses are kept as tiny meta-refresh redirects.
+French is the default language and lives at the site root (`/`, `/work.html`, …); English lives under `/en/`. The language switch and the `hreflang` / canonical tags are driven by `enUrl` and `frUrl` in `build.mjs`. Each case study has a French address (`/work/<slug>.html`) and an English address (`/en/work/<slug>.html`). French copy lives in `src/_data/projects.fr.js`. Old `/fr/*.html` addresses are kept as tiny meta-refresh redirects.
 
 ## Editing
 
@@ -138,7 +138,7 @@ column never resizes.
 
 ## URLs
 
-Pretty URLs are deliberately off: `build.ts` writes `/about.html`, not
+Pretty URLs are deliberately off: `build.mjs` writes `/about.html`, not
 `/about/index.html`. Case studies are the one nested path,
 `/work/<slug>.html` in French and `/en/work/<slug>.html` in English.
 

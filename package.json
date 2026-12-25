@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun run build.ts",
+    "build": "node build.mjs",
     "serve": "bunx serve _site",
-    "dev": "bun run build.ts && bunx serve _site"
+    "dev": "node build.mjs && bunx serve _site"
   },
   "devDependencies": {
     "ventojs": "^1.13.3"

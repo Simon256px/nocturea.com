@@ -1,37 +1,99 @@
 import vento from "ventojs";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import projects from "./src/_data/projects.js";
 
-const SRC_DIR = join(import.meta.dir, "src");
-const OUT_DIR = join(import.meta.dir, "_site");
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const SRC_DIR = join(ROOT, "src");
+const OUT_DIR = join(ROOT, "_site");
+// Hosts that look for the default static folder after `npm run build`.
+const PUBLIC_DIR = join(ROOT, "public");
 
 const env = vento({
   includes: join(SRC_DIR, "_includes"),
   autoDataVarname: true,
 });
 
-const globalData = Bun.YAML.parse(readFileSync(join(SRC_DIR, "_data.yml"), "utf8")) as Record<string, unknown>;
+function parseScalar(value) {
+  const v = value.trim();
+  if (v === "") return "";
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+    return v.slice(1, -1);
+  }
+  if (v === "true") return true;
+  if (v === "false") return false;
+  if (v === "null" || v === "~") return null;
+  if (/^-?\d+(\.\d+)?$/.test(v)) return Number(v);
+  return v;
+}
 
-function parseFrontmatter(raw: string): { data: Record<string, unknown>; body: string } {
+// The site YAML is a flat map, plus lists of flat maps for the two navs.
+function parseYaml(raw) {
+  const root = {};
+  let listKey = null;
+  let currentItem = null;
+
+  for (const line of raw.replace(/^\uFEFF/, "").split(/\r?\n/)) {
+    if (!line.trim() || line.trim().startsWith("#")) continue;
+
+    const listItem = line.match(/^\s*-\s+(.*)$/);
+    if (listItem) {
+      if (!listKey || !Array.isArray(root[listKey])) {
+        throw new Error("YAML list item without a list key: " + line);
+      }
+      currentItem = {};
+      root[listKey].push(currentItem);
+      const kv = listItem[1].match(/^([^:]+):\s*(.*)$/);
+      if (!kv) throw new Error("YAML list item is not a map: " + line);
+      currentItem[kv[1].trim()] = parseScalar(kv[2]);
+      continue;
+    }
+
+    const nested = line.match(/^\s+([^:]+):\s*(.*)$/);
+    if (nested && currentItem) {
+      currentItem[nested[1].trim()] = parseScalar(nested[2]);
+      continue;
+    }
+
+    const top = line.match(/^([^:\s][^:]*):\s*(.*)$/);
+    if (!top) throw new Error("Unsupported YAML line: " + line);
+    const key = top[1].trim();
+    const value = top[2];
+    currentItem = null;
+    if (value.trim() === "") {
+      root[key] = [];
+      listKey = key;
+    } else {
+      root[key] = parseScalar(value);
+      listKey = null;
+    }
+  }
+
+  return root;
+}
+
+const globalData = parseYaml(readFileSync(join(SRC_DIR, "_data.yml"), "utf8"));
+
+function parseFrontmatter(raw) {
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   if (!m) return { data: {}, body: raw };
   return {
-    data: (Bun.YAML.parse(m[1]) as Record<string, unknown>) ?? {},
+    data: parseYaml(m[1]) ?? {},
     body: m[2],
   };
 }
 
-async function renderWithLayouts(templateSource: string, pageData: Record<string, unknown>): Promise<string> {
-  const merged: Record<string, unknown> = { ...globalData, projects, ...pageData };
+async function renderWithLayouts(templateSource, pageData) {
+  const merged = { ...globalData, projects, ...pageData };
   const rendered = await env.runString(templateSource, merged);
   let html = rendered.content;
-  let layout = merged.layout as string | undefined;
+  let layout = merged.layout;
   while (layout) {
     const layoutRaw = readFileSync(join(SRC_DIR, "_includes", layout), "utf8");
     const parsed = parseFrontmatter(layoutRaw);
-    const nextLayout = parsed.data.layout as string | undefined;
-    const layoutData: Record<string, unknown> = { ...merged, ...parsed.data, content: html };
+    const nextLayout = parsed.data.layout;
+    const layoutData = { ...merged, ...parsed.data, content: html };
     delete layoutData.layout;
     const out = await env.runString(parsed.body, layoutData);
     html = out.content;
@@ -40,7 +102,7 @@ async function renderWithLayouts(templateSource: string, pageData: Record<string
   return html;
 }
 
-function writeOut(relPath: string, content: string): void {
+function writeOut(relPath, content) {
   const clean = relPath.replace(/^\/+/, "");
   const full = join(OUT_DIR, clean);
   mkdirSync(join(full, ".."), { recursive: true });
@@ -56,14 +118,14 @@ cpSync(join(SRC_DIR, "js"), join(OUT_DIR, "js"), { recursive: true });
 cpSync(join(SRC_DIR, "fonts"), join(OUT_DIR, "fonts"), { recursive: true });
 cpSync(join(SRC_DIR, "public"), join(OUT_DIR, "public"), { recursive: true });
 
-const PAGES = ["index", "work", "services", "about", "contact"] as const;
-const frPath = (p: string) => (p === "index" ? "/" : "/" + p + ".html");
-const enPath = (p: string) => (p === "index" ? "/en/" : "/en/" + p + ".html");
+const PAGES = ["index", "work", "services", "about", "contact"];
+const frPath = (p) => (p === "index" ? "/" : "/" + p + ".html");
+const enPath = (p) => (p === "index" ? "/en/" : "/en/" + p + ".html");
 
 // Français par défaut à la racine, anglais sous /en/.
-const staticPages: [string, string, Record<string, unknown>][] = [
-  ...PAGES.map((p): [string, string, Record<string, unknown>] => [p + ".vto", p + ".html", { lang: "fr", enUrl: enPath(p), frUrl: frPath(p) }]),
-  ...PAGES.map((p): [string, string, Record<string, unknown>] => ["en/" + p + ".vto", "en/" + p + ".html", { lang: "en", enUrl: enPath(p), frUrl: frPath(p) }]),
+const staticPages = [
+  ...PAGES.map((p) => [p + ".vto", p + ".html", { lang: "fr", enUrl: enPath(p), frUrl: frPath(p) }]),
+  ...PAGES.map((p) => ["en/" + p + ".vto", "en/" + p + ".html", { lang: "en", enUrl: enPath(p), frUrl: frPath(p) }]),
   ["404.vto", "404.html", { lang: "fr" }],
 ];
 
@@ -106,13 +168,13 @@ const caseUi = {
     next: "Next project",
     open: "Open",
   },
-} as const;
+};
 
-function ordinal(index: number): string {
+function ordinal(index) {
   return String(index + 1).padStart(2, "0");
 }
 
-function caseProject(project: (typeof projects)[number], lang: "fr" | "en") {
+function caseProject(project, lang) {
   if (lang === "en") return project;
   const copy = project.fr;
   return {
@@ -131,7 +193,7 @@ function caseProject(project: (typeof projects)[number], lang: "fr" | "en") {
 }
 
 for (const project of projects) {
-  for (const lang of ["fr", "en"] as const) {
+  for (const lang of ["fr", "en"]) {
     const localized = caseProject(project, lang);
     const url = lang === "fr" ? project.urlFr : project.urlEn;
     const html = await renderWithLayouts(caseParsed.body, {
@@ -150,11 +212,10 @@ for (const project of projects) {
   }
 }
 
-
 // Anciennes adresses : /fr/* (ancien français) restent valides grâce à de
 // minuscules pages de redirection (meta refresh + canonical, sans script).
 // /work/<slug>.html n'est plus une redirection : c'est l'étude de cas française.
-function redirectStub(to: string): string {
+function redirectStub(to) {
   const abs = "https://nocturea.com" + to;
   return "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Redirection — Nocturea</title>\n<meta name=\"robots\" content=\"noindex\" />\n<link rel=\"canonical\" href=\"" + abs + "\" />\n<meta http-equiv=\"refresh\" content=\"0; url=" + to + "\" />\n</head>\n<body>\n<p><a href=\"" + to + "\">Redirection vers " + abs + "</a></p>\n</body>\n</html>\n";
 }
@@ -167,5 +228,8 @@ writeOut("work/nocturea-identity.html", redirectStub("/work/nocturea.html"));
 writeOut("en/work/lisiere.html", redirectStub("/en/work/maison-silex.html"));
 writeOut("work/lisiere.html", redirectStub("/work/maison-silex.html"));
 
+rmSync(PUBLIC_DIR, { recursive: true, force: true });
+cpSync(OUT_DIR, PUBLIC_DIR, { recursive: true });
+
 const ms = (performance.now() - t0).toFixed(1);
-console.log(`Built ${staticPages.length} pages + redirections + ${projects.length * 2} case studies into _site/ in ${ms} ms`);
+console.log(`Built ${staticPages.length} pages + redirections + ${projects.length * 2} case studies into _site/ and public/ in ${ms} ms`);

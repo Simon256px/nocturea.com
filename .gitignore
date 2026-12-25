@@ -1,5 +1,6 @@
 # Build output - regenerate with `bun run build`
 _site/
+/public/
 
 # Dependencies
 node_modules/
