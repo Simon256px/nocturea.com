@@ -13,411 +13,11 @@
 // `stage` is the presentation around a screenshot: the colour it is matted
 // on, the frame border and the drop shadow. It is per project, because a
 // dark web app and a white desktop app do not sit well on the same backdrop.
+//
+// Order is commercial, not chronological. The first three cards on the home
+// page are the ones a founder, a venue or a studio should see first.
 
 const projects = [
-  {
-    name: "Nocturea",
-    client: "Nocturea — in-house",
-    kind: "Identity + website",
-    year: "2026",
-    duration: "In-house, ongoing",
-    summary:
-      "The studio's own first site: a twelve-page static build that ships zero JavaScript and presents five services as a Minecraft-style module grid.",
-    context:
-      "Nocturea builds, hosts and designs Minecraft experiences, and its own site had grown into twelve hand-maintained HTML files with the nav and footer copy-pasted into every one of them. The rebuild moved the whole thing onto Bun and Vento: content in one file per page, nav, footer and copyright in a single shared data file, and a production output that is nothing but static files behind nginx.",
-    image: "/public/shots/nocturea-v1-home.webp",
-    imageRatio: "909/909",
-    hero: {
-      src: "/public/shots/nocturea-v1-home.webp",
-      ratio: "909/909",
-      url: "nocturea.com",
-    },
-    stage: {
-      bg: "#0f0f11",
-      shadow: "0 40px 120px rgba(0, 0, 0, .6)",
-      border: "1px solid #1e1e21",
-    },
-    reasons: [
-      {
-        title: "Zero JavaScript, on purpose",
-        body:
-          "Nothing on the site needs a runtime, so nothing ships one. The build outputs plain HTML and one stylesheet; every page is interactive the moment it arrives, which matters for an audience reaching it from a Discord link on mobile data.",
-      },
-      {
-        title: "Services as a module grid",
-        body:
-          "The five services — Boost, Design, Hosting, Team, Web — read as numbered slots in a six-cell grid, with the sixth left dimmed and marked SOON. The vocabulary comes from the game the clients play, so the offer explains itself before a word of copy is read.",
-      },
-      {
-        title: "Green in the dark",
-        body:
-          "The mark is a single green form on near-black, and that green is the only accent in the system. Space Grotesk carries the display and JetBrains Mono handles labels and section headers, which gives the terminal register the brand leans on without any decorative artwork.",
-      },
-      {
-        title: "URLs kept exactly as they were",
-        body:
-          "Pretty URLs are deliberately switched off, so pages still build to /about.html rather than /about/. The migration changed how the site is made and not one inbound link or the ranking attached to it.",
-      },
-      {
-        title: "One place to edit",
-        body:
-          "Nav, footer links and the copyright line live in a single data file instead of twelve copies. Adding a page is a front-matter block and a body; the shell takes care of head tags, OG image and the active nav state.",
-      },
-    ],
-    deliverables: [
-      "Mark and dark-mode visual system, one accent",
-      "Type system: Space Grotesk and JetBrains Mono",
-      "Twelve-page static site on Bun and Vento",
-      "Shared layout with per-page front matter",
-      "nginx deployment config with caching and 404 handling",
-    ],
-    tiles: [
-      {
-        label: "mark on near-black",
-        src: "/public/shots/v1-tile-mark.webp",
-        ratio: "1/1",
-        bg: "#0f0f11",
-      },
-      {
-        label: "module grid, six slots",
-        src: "/public/shots/v1-tile-modules-grid.webp",
-        ratio: "848/352",
-        bg: "#0f0f11",
-      },
-    ],
-    gallery: [
-      {
-        label: "Design service page",
-        src: "/public/shots/v1-page-design.webp",
-        ratio: "708/887",
-        url: "nocturea.com/design.html",
-        bg: "#0f0f11",
-        raised: false,
-      },
-      {
-        label: "About",
-        src: "/public/shots/v1-page-about.webp",
-        ratio: "531/501",
-        url: "nocturea.com/about.html",
-        bg: "#0f0f11",
-        raised: true,
-      },
-      {
-        label: "FAQ",
-        src: "/public/shots/v1-page-faq.webp",
-        ratio: "590/489",
-        url: "nocturea.com/faq.html",
-        bg: "#0f0f11",
-        raised: false,
-      },
-      {
-        label: "Contact",
-        src: "/public/shots/v1-page-contact.webp",
-        ratio: "649/480",
-        url: "nocturea.com/contact.html",
-        bg: "#0f0f11",
-        raised: true,
-      },
-    ],
-  },
-  {
-    name: "MontLivre",
-    client: "In-house",
-    kind: "Desktop reading app",
-    year: "2026",
-    duration: "In-house, ongoing",
-    summary:
-      "A Windows e-book reader rebuilt from a 122 MB Electron app into a 4.16 MB Tauri shell, with a Swiss-poster interface that stops at the edge of the page you read.",
-    context:
-      "Version 1 was 6,926 lines of Electron carrying its own layout engine and a 122 MB installer. Version 2 hands reading to foliate-js and the shell to Tauri 2, which rides the WebView2 already on every Windows machine: 3,626 lines, a 4.16 MB installer, around 30 MB of memory at rest. It reads EPUB, MOBI, AZW3, FB2 and CBZ, works offline, asks for no account and sends nothing anywhere.",
-    // Cut to the preview's own 4/3 rather than letting CSS crop the window
-    // capture: the library grid runs past the bottom of that capture, so any
-    // crop of it slices a row of covers. This one ends on a clean line after
-    // the first row, with the app's own background extended to fill 4/3.
-    image: "/public/shots/ml-page-library-4x3.webp",
-    imageRatio: "840/630",
-    hero: {
-      src: "/public/shots/ml-page-library.webp",
-      ratio: "838/540",
-      url: "MontLivre 2.3.5 — Bibliothèque",
-    },
-    stage: {
-      bg: "#e1e1e1",
-      shadow: "18px 18px 0 #000000",
-      border: "1px solid #000000",
-    },
-    reasons: [
-      {
-        title: "Three rules hold the whole interface",
-        body:
-          "No rounded corners, no blurred shadows, one bright colour on screen at a time. Shadows are solid offsets, rules are hairlines, and the palette — Yolk, Ochre, Violet, Moss on Coal, Ash and Cloud — never runs two accents at once. The result is a typographic poster you can operate.",
-      },
-      {
-        title: "The reading page gets none of it",
-        body:
-          "Every decoration stops at the chrome. The page itself is a serif on paper: no accent, no shadow, no shape. The interface is allowed a personality precisely because the book is not asked to share it.",
-      },
-      {
-        title: "Covers are generated, not defaulted",
-        body:
-          "A book with no cover does not get a grey rectangle. Colour, shape and tilt come from a hash of the title, so the poster is stable across launches and no two neighbours look alike — the shelf reads as a shelf rather than a spreadsheet.",
-      },
-      {
-        title: "Resume that survives a change of type size",
-        body:
-          "Position is stored as a CFI, not a scroll offset. Change the text size, the margins or the number of pages, and the book still opens exactly where it was left.",
-      },
-      {
-        title: "No bundler, no Node",
-        body:
-          "The front end is HTML, CSS and native ES modules served as they are written; the only toolchain is Rust. Nothing between the source and the running app means nothing to debug between them either.",
-      },
-      {
-        title: "The front end holds no keys",
-        body:
-          "It has no filesystem permission at all. It passes identifiers, and store.rs turns them into paths under the application data folder — imported books are copied there rather than referenced in place.",
-      },
-    ],
-    deliverables: [
-      "Visual system: Archivo display, Literata for reading, four accents",
-      "Y2K shape set and square-cut icon set, inline SVG",
-      "Four screens: library, reader, annotations, settings",
-      "Generated cover system, hashed from the title",
-      "Tauri 2 shell, signed in-app updates, 4.16 MB installer",
-    ],
-    tiles: [
-      {
-        label: "generated covers, hashed from the title",
-        src: "/public/shots/ml-detail-covers.webp",
-        ratio: "760/520",
-        bg: "#e1e1e1",
-      },
-      {
-        label: "highlight in ochre, on paper",
-        src: "/public/shots/ml-detail-highlight.webp",
-        ratio: "760/520",
-        bg: "#000000",
-      },
-    ],
-    gallery: [
-      {
-        label: "Reader",
-        src: "/public/shots/ml-page-reader.webp",
-        ratio: "838/540",
-        url: "MontLivre — Lecture",
-        bg: "#ff5500",
-        raised: false,
-      },
-      {
-        label: "Annotations",
-        src: "/public/shots/ml-page-notes.webp",
-        ratio: "838/540",
-        url: "MontLivre — Annotations",
-        bg: "#e1e1e1",
-        raised: true,
-      },
-      {
-        label: "Settings",
-        src: "/public/shots/ml-page-settings.webp",
-        ratio: "838/540",
-        url: "MontLivre — Réglages",
-        bg: "#7d00ff",
-        raised: false,
-      },
-    ],
-  },
-  {
-    name: "CNRS//FLUX",
-    client: "In-house",
-    kind: "News aggregator",
-    year: "2026",
-    duration: "In-house, ongoing",
-    summary:
-      "A scientific-news aggregator that collects 22 public RSS feeds from 20 French and European research organisations and science media every thirty minutes and makes them searchable in one dark terminal-like console.",
-    context:
-      "Research news in France is scattered across dozens of institutional feeds — CNRS Le Journal, Inserm, CEA, CERN, ESA, IRD and a handful of science media — each with its own site and none with a shared index. CNRS//FLUX collects all of them on a thirty-minute schedule, deduplicates and indexes them in SQLite, and serves one searchable feed. The whole stack runs on Bun: Hono for server rendering and the API, bun:sqlite for storage, Bun.cron for the collection.",
-    image: "/public/shots/cf-page-home.webp",
-    imageRatio: "909/1475",
-    hero: {
-      src: "/public/shots/cf-page-home.webp",
-      ratio: "909/1475",
-      url: "flux.simoncourtois.com",
-    },
-    stage: {
-      bg: "#0a100c",
-      shadow: "0 40px 120px rgba(0, 0, 0, .65)",
-      border: "1px solid #1a2b1f",
-    },
-    reasons: [
-      {
-        title: "A scientific terminal, not a news portal",
-        body:
-          "Near-black tinted green, phosphor green, IBM Plex Mono for anything that is data — badges, telemetry, filters — and Space Grotesk for anything that is meaning. A background grid and small + registration marks hold the page together. The interface looks like the instruments the news comes from.",
-      },
-      {
-        title: "Articles without an image still get a face",
-        body:
-          "Feeds are inconsistent about images. Rather than a grey box, a missing visual becomes a typographic tile: an outlined index number, the source kind, and a dotted field. The grid keeps its rhythm whatever the feeds send.",
-      },
-      {
-        title: "Colour carries the source type",
-        body:
-          "Each kind of source has its own pip colour — white for national, cyan for media, green for institutes. Reading provenance takes no legend and no second line of text.",
-      },
-      {
-        title: "Server-rendered first, interactive after",
-        body:
-          "The first 24 articles come straight out of SQLite during server rendering. The API is only queried once a filter changes, with debounced search and cancellable requests, so the page is useful before any JavaScript runs.",
-      },
-      {
-        title: "Deduplication belongs in the key",
-        body:
-          "The primary key is a SHA-256 hash of the item's guid or link, and inserts are atomic, so re-reading a feed cannot create a second copy. Date-ordered keys give reverse-chronological traversal for free.",
-      },
-      {
-        title: "One registry to extend the network",
-        body:
-          "Adding a feed is one entry in sources.ts — collector, API and filters pick it up on their own. The Sources dashboard then shows its collection status next to the others, error state included.",
-      },
-    ],
-    deliverables: [
-      "Dark terminal design system, self-hosted type, no front-end dependency",
-      "Article card with typographic fallback tile",
-      "Search console: full-text query, five facets, debounced",
-      "Sources dashboard: feeds, collection status and volumes",
-      "Hono API: articles, sources, stats, manual collection",
-    ],
-    tiles: [
-      {
-        label: "article card, typographic tile",
-        src: "/public/shots/cf-detail-card.webp",
-        ratio: "760/520",
-        bg: "#0a100c",
-      },
-      {
-        label: "search console, five facets",
-        src: "/public/shots/cf-detail-console2.webp",
-        ratio: "760/330",
-        bg: "#0a100c",
-      },
-    ],
-    gallery: [
-      {
-        label: "Sources dashboard",
-        src: "/public/shots/cf-page-sources.webp",
-        ratio: "909/937",
-        url: "flux.simoncourtois.com/sources",
-        bg: "#0a100c",
-        raised: false,
-      },
-    ],
-  },
-  {
-    name: "Nocturea Identity",
-    client: "Nocturea — in-house",
-    kind: "Mark and guidelines",
-    year: "2026",
-    duration: "In-house, ongoing",
-    summary:
-      "The studio's own mark, drawn from a single 68-unit module: a dome, a quarter and a spark, with the grid, clearspace and minimum sizes written down.",
-    context:
-      "The mark existed before anything was written about it, which meant every new use re-decided its size and its margins. This is the drawing put back on its grid and the rules set down: one module and one inscribed radius generate every edge, the clearspace is derived from the mark's own width rather than picked, and there is one stated point — 24 px — below which the spark is dropped instead of being allowed to fill in.",
-    // Vector plates rather than screenshots, and no window chrome around
-    // them: these are drawings, not screens.
-    framed: false,
-    // Every plate is text-free on purpose. The wording is carried by the
-    // page's captions, so it is set in the site's own Archivo.
-    image: "/public/shots/noc-id-mark.svg",
-    imageRatio: "1200/900",
-    hero: {
-      src: "/public/shots/noc-id-mark.svg",
-      ratio: "1200/900",
-      alt: "the mark on midnight",
-    },
-    stage: {
-      bg: "#14120f",
-      shadow: "none",
-      border: "1px solid rgba(234, 231, 226, .14)",
-    },
-    reasons: [
-      {
-        title: "One module generates every edge",
-        body:
-          "A 68-unit square and the R34 circle inscribed in it produce the dome, the ground line and the quadrant. Nothing in the mark is placed by eye, so it can be redrawn at any size from the two numbers rather than from a traced file.",
-      },
-      {
-        title: "Three parts, each doing one job",
-        body:
-          "The dome is the night sky flattened to a half circle at the horizon. The quarter is the ground, and taking only one of the four keeps the mark asymmetric so it never reads as a generic roundel. The spark sits in the empty quadrant and sets the optical centre.",
-      },
-      {
-        title: "Clearspace derived, not chosen",
-        body:
-          "The margin is a quarter of the mark's width on every side. Because it scales with the drawing, the rule holds on a favicon and on a wall without anyone converting it into pixels first.",
-      },
-      {
-        title: "A stated floor, and what gives way at it",
-        body:
-          "Below 24 px the spark's concave curves fill in and the mark turns to mud, so the guideline drops the spark rather than letting it degrade. The dome and quarter alone still read as the same brand.",
-      },
-      {
-        title: "Four colours, one of them warm",
-        body:
-          "Midnight, Bone and Slate carry the system; Lamplight is the single warm note and is reserved for accents, never for the mark itself. Holding the mark to Bone or Midnight is what lets it invert cleanly onto any of the others.",
-      },
-    ],
-    deliverables: [
-      "Mark as vector, with its construction grid",
-      "Component breakdown: dome, quarter, spark",
-      "Clearspace and minimum-size rules",
-      "Reduced form for use below 24 px",
-      "Four-colour palette with reversal pairs",
-    ],
-    tiles: [
-      {
-        label: "one module, one inscribed radius",
-        src: "/public/shots/noc-id-construction.svg",
-        ratio: "1000/1000",
-        bg: "#14120f",
-      },
-      {
-        label: "clearspace, a quarter of the mark width",
-        src: "/public/shots/noc-id-clearspace.svg",
-        ratio: "1000/1000",
-        bg: "#14120f",
-      },
-    ],
-    gallery: [
-      {
-        label: "The dome, the quarter, the spark",
-        src: "/public/shots/noc-id-anatomy.svg",
-        ratio: "1200/420",
-        bg: "#14120f",
-        raised: false,
-      },
-      {
-        label: "120, 56 and 24 px — the last without its spark",
-        src: "/public/shots/noc-id-scale.svg",
-        ratio: "1200/420",
-        bg: "#14120f",
-        raised: true,
-      },
-      {
-        label: "Midnight, Bone, Lamplight, Slate",
-        src: "/public/shots/noc-id-palette.svg",
-        ratio: "1200/420",
-        bg: "#14120f",
-        raised: false,
-      },
-      {
-        label: "Reversed: bone on slate, midnight on bone",
-        src: "/public/shots/noc-id-applied.svg",
-        ratio: "1200/600",
-        bg: "#14120f",
-        raised: true,
-      },
-    ],
-  },
   {
     name: "Zikenstock",
     client: "Festival Zikenstock",
@@ -535,6 +135,592 @@ const projects = [
         ratio: "1752/830",
         url: "zikenstock.fr/#boutique",
         bg: "#0b0a0a",
+        raised: false,
+      },
+    ],
+  },
+  {
+    name: "Halle Saint-Clair",
+    client: "Concept study",
+    kind: "Identity + venue website",
+    year: "2026",
+    duration: "Concept, two weeks",
+    summary:
+      "A concept identity and site for an independent hall in a former dye works: one room, a winter programme, and a door that stays a door.",
+    context:
+      "This is a concept study, not a commissioned client. The brief is the one an independent venue actually has: a former industrial hall, 140 seats, a winter of readings and seated concerts, and a visitor who needs the next date, the price and the way in before anything else. The work covers the mark, the palette, a printed poster and a three-view site — home, programme, visit — drawn so a founder of a place can see what a venue identity looks like when it refuses the usual black-and-gold nightlife template.",
+    image: "/public/shots/hsc-home.webp",
+    imageRatio: "1600/1000",
+    hero: {
+      src: "/public/shots/hsc-home.webp",
+      ratio: "1600/1000",
+      url: "halle-saint-clair.example",
+    },
+    stage: {
+      bg: "#efe4d0",
+      shadow: "18px 18px 0 #1b1612",
+      border: "1px solid #1b1612",
+    },
+    reasons: [
+      {
+        title: "The hall is the mark",
+        body:
+          "The sign is a rectangle and a slit of oxide red: the plan of the nave, reduced until it still reads at favicon size. No lyre, no spotlight, no script. A venue that already has a room does not need a second metaphor.",
+      },
+      {
+        title: "Paper, night, one oxide",
+        body:
+          "The site sits on warm paper rather than club black. Night is reserved for the mark plate and the printed poster. Oxide is the only accent, used for the slit, the italic and the next date — never as a wash.",
+      },
+      {
+        title: "The programme is a table",
+        body:
+          "Six winter evenings sit in one table: date, title, form, hour. A visitor comparing a reading on 12 January with a quartet on the 26th does not open a calendar widget. The hierarchy is the type size of the title.",
+      },
+      {
+        title: "Visit answers the last objections",
+        body:
+          "Address, tram stop, walking time, opening hours, ticketing. The page says the cloakroom is free and that no drink is compulsory, because those are the two questions left once someone has decided to come.",
+      },
+      {
+        title: "The poster is the same system",
+        body:
+          "The reading poster uses the same paper, the same serif and the same oxide italic as the site. Identity here is not a logo dropped onto a template: the printed sheet and the page share one grid.",
+      },
+    ],
+    deliverables: [
+      "Mark: hall plan and oxide slit, with a night plate",
+      "Palette: Night, Paper, Oxide, Dust",
+      "Wordmark and programme poster",
+      "Site: home, programme table, visit and hours",
+      "Written as a concept study, not a live client delivery",
+    ],
+    tiles: [
+      {
+        label: "the hall, reduced to a rectangle and a slit",
+        src: "/public/shots/hsc-mark.webp",
+        ratio: "1200/900",
+        bg: "#161310",
+      },
+      {
+        label: "night, paper, oxide, dust",
+        src: "/public/shots/hsc-palette.webp",
+        ratio: "1200/900",
+        bg: "#efe4d0",
+      },
+    ],
+    gallery: [
+      {
+        label: "Programme — six evenings, one table",
+        src: "/public/shots/hsc-programme.webp",
+        ratio: "1600/1000",
+        url: "halle-saint-clair.example/programme",
+        bg: "#efe4d0",
+        raised: false,
+      },
+      {
+        label: "Visit — hours, address, the last objections",
+        src: "/public/shots/hsc-visit.webp",
+        ratio: "1600/1000",
+        url: "halle-saint-clair.example/venir",
+        bg: "#efe4d0",
+        raised: true,
+      },
+      {
+        label: "Reading poster — same paper, same italic",
+        src: "/public/shots/hsc-poster.webp",
+        ratio: "1200/900",
+        bg: "#efe4d0",
+        raised: false,
+        framed: false,
+      },
+    ],
+  },
+  {
+    name: "Marchal",
+    client: "Concept study",
+    kind: "Identity + practice website",
+    year: "2026",
+    duration: "Concept, two weeks",
+    summary:
+      "A concept identity and site for a seven-person architecture practice: the index of projects first, the photographs nowhere.",
+    context:
+      "This is a concept study, not a commissioned client. The brief is a B2B practice that already has buildings and does not need a mood film. Marchal is drawn as a Lille office whose site reads like a dossier: year, project, place, programme. The identity is a serif wordmark, one olive accent, and project pages that open on a plan rather than a hero photograph. A cabinet, a consultancy or a studio looking at this page should recognise the problem — looking like every other practice — and the alternative.",
+    image: "/public/shots/marchal-home.webp",
+    imageRatio: "1600/1000",
+    hero: {
+      src: "/public/shots/marchal-home.webp",
+      ratio: "1600/1000",
+      url: "marchal.example",
+    },
+    stage: {
+      bg: "#f3efe6",
+      shadow: "18px 18px 0 #141411",
+      border: "1px solid #141411",
+    },
+    reasons: [
+      {
+        title: "The index is the home page",
+        body:
+          "A practice is hired on its list of buildings. The home page states the position in one sentence, then opens the index: year, name, place, programme. No carousel of façades, no paragraph about passion.",
+      },
+      {
+        title: "A project opens on a plan",
+        body:
+          "Maison des archives is presented as a ground-floor drawing, a short note, and four facts: place, surface, programme, status. The drawing is the proof. The photograph can wait.",
+      },
+      {
+        title: "One serif, one olive",
+        body:
+          "Fraunces carries the wordmark and the project names. Outfit and a mono handle the rest. Olive appears only on the section index. The paper is warm enough to feel printed, quiet enough to stay out of the drawings.",
+      },
+      {
+        title: "Stationery follows the site",
+        body:
+          "The card repeats the same sentence as the home page: the dossier before the image. A practice that sends a PDF and a URL should not look like two different offices.",
+      },
+      {
+        title: "Written for a decision-maker",
+        body:
+          "The reader is a mayor's office, a developer, or another architect. They need to know what was built, where, and at what scale. The site is organised around those four facts.",
+      },
+    ],
+    deliverables: [
+      "Wordmark and monogram plate",
+      "Practice site: position, project index, project page",
+      "Plan-first project layout with four facts",
+      "Stationery card in the same system",
+      "Written as a concept study, not a live client delivery",
+    ],
+    tiles: [
+      {
+        label: "monogram, one letter, no ornament",
+        src: "/public/shots/marchal-mark.webp",
+        ratio: "1200/900",
+        bg: "#141411",
+      },
+      {
+        label: "stationery — the dossier before the image",
+        src: "/public/shots/marchal-card.webp",
+        ratio: "1200/900",
+        bg: "#f3efe6",
+      },
+    ],
+    gallery: [
+      {
+        label: "Maison des archives — plan, note, four facts",
+        src: "/public/shots/marchal-project.webp",
+        ratio: "1600/1000",
+        url: "marchal.example/maison-des-archives",
+        bg: "#f3efe6",
+        raised: false,
+      },
+    ],
+  },
+  {
+    name: "Keel",
+    client: "Concept study",
+    kind: "Identity + product landing",
+    year: "2026",
+    duration: "Concept, two weeks",
+    summary:
+      "A concept identity and landing page for a status console: one public page, one on-call board, and no rainbow dashboard.",
+    context:
+      "This is a concept study, not a commissioned client. The brief is a small product team that needs a public status page and a quiet on-call board. Keel is drawn as a SaaS landing that refuses the usual purple gradient, floating mockup and three identical feature cards with icons. The identity is a wordmark, one amber accent, and a live board that already shows a slow hook and a down documentation host — because a status product that only ever shows green is not believable.",
+    image: "/public/shots/keel-home.webp",
+    imageRatio: "1600/1000",
+    hero: {
+      src: "/public/shots/keel-home.webp",
+      ratio: "1600/1000",
+      url: "keel.example",
+    },
+    stage: {
+      bg: "#0b0d10",
+      shadow: "0 40px 120px rgba(0, 0, 0, .65)",
+      border: "1px solid #242830",
+    },
+    reasons: [
+      {
+        title: "The product is on the first screen",
+        body:
+          "The landing does not describe a dashboard that lives somewhere else. The live board sits beside the sentence, with real states: up, slow, down. A founder evaluating the product sees the thing itself.",
+      },
+      {
+        title: "Amber means look now",
+        body:
+          "One accent, reserved for the kicker, the call to action and a degraded service. Green and red stay as status colours, not as brand. The page can show an incident without becoming a traffic light.",
+      },
+      {
+        title: "Three surfaces, named plainly",
+        body:
+          "Public page, on-call board, quiet alerts. Each card says what the surface does and what it refuses. No icon set, no 'empower your workflow'.",
+      },
+      {
+        title: "An incident is a timeline",
+        body:
+          "Incident 184 is three lines: the health check failed, the public page changed, the rollback started. A status product is trusted when the history is readable, not when the illustration is clever.",
+      },
+      {
+        title: "The public page is a sentence",
+        body:
+          "status.keel.dev opens on 'All systems, except docs.' Customers do not need a chart. They need to know whether to wait or to write.",
+      },
+    ],
+    deliverables: [
+      "Wordmark and dark identity plate",
+      "Landing page with the live board on the first screen",
+      "Public status page, written as a sentence",
+      "On-call board and incident timeline",
+      "Written as a concept study, not a live client delivery",
+    ],
+    tiles: [
+      {
+        label: "wordmark on the night ground",
+        src: "/public/shots/keel-mark.webp",
+        ratio: "1200/900",
+        bg: "#0b0d10",
+      },
+      {
+        label: "public page — all systems, except docs",
+        src: "/public/shots/keel-public.webp",
+        ratio: "1200/900",
+        bg: "#0b0d10",
+      },
+    ],
+    gallery: [
+      {
+        label: "Three surfaces, then incident 184",
+        src: "/public/shots/keel-features.webp",
+        ratio: "1600/1000",
+        url: "keel.example/product",
+        bg: "#0b0d10",
+        raised: false,
+      },
+    ],
+  },
+  {
+    name: "Nocturea",
+    client: "Nocturea — in-house",
+    kind: "Identity + website",
+    year: "2026",
+    duration: "In-house, ongoing",
+    summary:
+      "The studio's own identity and site: a night ground, one red accent, a particle wordmark, and a static build that presents the offer without a template.",
+    context:
+      "Nocturea is an independent studio for websites and visual identities. The current site replaces an earlier Minecraft-facing version whose green module grid no longer matched the work. The rebuild keeps the mark — a dome, a quarter and a spark — and puts it on a night ground with one red accent. French is served at the root, English under /en/. The production output is static files from Bun and Vento; the contact form posts to a self-hosted endpoint. The identity guidelines that used to sit as a separate project now live here, because a studio site and its mark are one system.",
+    image: "/public/shots/noc-home.webp",
+    imageRatio: "1600/1000",
+    hero: {
+      src: "/public/shots/noc-home.webp",
+      ratio: "1600/1000",
+      url: "nocturea.com",
+    },
+    stage: {
+      bg: "#0A0A0C",
+      shadow: "0 40px 120px rgba(0, 0, 0, .6)",
+      border: "1px solid #1e1e21",
+    },
+    reasons: [
+      {
+        title: "The mark stayed; the system around it changed",
+        body:
+          "The dome, the quarter and the spark are still generated from one module and one inscribed radius. What changed is the ground: night and ink, with a single red as the only accent. The mark still inverts cleanly; the site no longer borrows the vocabulary of a game.",
+      },
+      {
+        title: "A wordmark made of particles",
+        body:
+          "The home page does not set NOCTUREA as a static heading. The letters are a field of particles that hold their shape until the pointer blows through them. The sentence under the field states the offer in one line: websites and identities for brands that refuse to look like everyone else.",
+      },
+      {
+        title: "The offer is priced in the open",
+        body:
+          "Identity from 600 €, a website from 1 500 €, hosting quoted with the site. The services page is a list of deliverables and a starting price, not a funnel. A visitor who cannot afford the work can leave without a call.",
+      },
+      {
+        title: "French at the root, English beside it",
+        body:
+          "The default language is French. English lives under /en/, with hreflang and a language switch in the header. Case studies stay in English, because the reasoning is written once and kept precise.",
+      },
+      {
+        title: "One module still generates every edge",
+        body:
+          "A 68-unit square and the R34 circle inscribed in it produce the dome, the ground line and the quadrant. Clearspace is a quarter of the mark's width. Below 24 px the spark is dropped rather than allowed to fill in. Those rules moved from a separate identity project into this one.",
+      },
+      {
+        title: "Static files, one contact endpoint",
+        body:
+          "Pages are HTML and CSS generated ahead of time. The hover preview on the work page is CSS-only. The contact form posts to /api/contact on the same host. Nothing on the public site needs a client-side framework.",
+      },
+    ],
+    deliverables: [
+      "Mark and night visual system, one red accent",
+      "Particle wordmark and generative night ground",
+      "French and English studio site on Bun and Vento",
+      "Services, about, work and contact, prices in the open",
+      "Mark guidelines: construction, clearspace, minimum size",
+      "Self-hosted contact endpoint and nginx deployment",
+    ],
+    tiles: [
+      {
+        label: "the mark on night",
+        src: "/public/shots/noc-id-mark.svg",
+        ratio: "1200/900",
+        bg: "#0A0A0C",
+      },
+      {
+        label: "one module, one inscribed radius",
+        src: "/public/shots/noc-id-construction.svg",
+        ratio: "1000/1000",
+        bg: "#0A0A0C",
+      },
+    ],
+    gallery: [
+      {
+        label: "Work — the list and the hover preview",
+        src: "/public/shots/noc-work.webp",
+        ratio: "1600/1000",
+        url: "nocturea.com/work.html",
+        bg: "#0A0A0C",
+        raised: false,
+      },
+      {
+        label: "Services — identity, website, hosting",
+        src: "/public/shots/noc-services.webp",
+        ratio: "1600/1089",
+        url: "nocturea.com/services.html",
+        bg: "#0A0A0C",
+        raised: true,
+      },
+      {
+        label: "About — a studio of one",
+        src: "/public/shots/noc-about.webp",
+        ratio: "1600/1089",
+        url: "nocturea.com/about.html",
+        bg: "#0A0A0C",
+        raised: false,
+      },
+      {
+        label: "Contact — three questions, a written reply",
+        src: "/public/shots/noc-contact.webp",
+        ratio: "1600/1089",
+        url: "nocturea.com/contact.html",
+        bg: "#0A0A0C",
+        raised: true,
+      },
+      {
+        label: "Clearspace, a quarter of the mark width",
+        src: "/public/shots/noc-id-clearspace.svg",
+        ratio: "1000/1000",
+        bg: "#0A0A0C",
+        raised: false,
+        framed: false,
+      },
+      {
+        label: "Night, Ink, Accent, Surface",
+        src: "/public/shots/noc-id-palette.svg",
+        ratio: "1200/420",
+        bg: "#121216",
+        raised: true,
+        framed: false,
+      },
+    ],
+  },
+  {
+    name: "CNRS//FLUX",
+    client: "In-house",
+    kind: "News aggregator",
+    year: "2026",
+    duration: "In-house, ongoing",
+    summary:
+      "A scientific-news aggregator that collects 22 public RSS feeds from 20 organisations every thirty minutes and makes several thousand articles searchable in one night console.",
+    context:
+      "Research news in France is scattered across institutional feeds and science media — CNRS Le Journal, Inserm, CEA, CERN, ESA, Futura, The Conversation, Reporterre, Vert and others — each with its own site and none with a shared index. CNRS//FLUX collects 22 public feeds from 20 organisations on a thirty-minute schedule, deduplicates them in SQLite, and serves one searchable list. The current interface left the earlier phosphor-green terminal: it now uses the same night ground, particle title and mono labels as the studio's other recent sites, with cyan and red reserved for the wordmark. The stack remains Bun: Hono for server rendering and the API, bun:sqlite for storage, Bun.cron for the collection.",
+    image: "/public/shots/cf-home.webp",
+    imageRatio: "1600/1000",
+    hero: {
+      src: "/public/shots/cf-home.webp",
+      ratio: "1600/1000",
+      url: "flux.simoncourtois.com",
+    },
+    stage: {
+      bg: "#0A0A0C",
+      shadow: "0 40px 120px rgba(0, 0, 0, .65)",
+      border: "1px solid #1e1e21",
+    },
+    reasons: [
+      {
+        title: "The title is a field, the index is a list",
+        body:
+          "The home page opens on CNRS // FLUX drawn as particles, then states the offer: French and European research news, collected continuously, searchable and filterable. The articles themselves sit below, as cards with a source, a date, a photograph when the feed provides one, and a link out.",
+      },
+      {
+        title: "Telemetry before the feed",
+        body:
+          "Four figures sit between the title and the list: articles indexed, feeds tracked, feeds in error, last sync. A collector that hides its failures is a collector nobody trusts. The error count is shown in red, at the same size as the rest.",
+      },
+      {
+        title: "Search and five facets",
+        body:
+          "The list can be narrowed by text, by journal or national source, by organisation, by feed and by theme. A query for climat returns a few hundred articles rather than the whole index. Reset is a single control.",
+      },
+      {
+        title: "The sources page tells the truth",
+        body:
+          "Twenty organisations and twenty-two feeds are listed with article counts, last sync, and the error when a feed returns 404, 403 or a timeout. Disabled organisations stay visible as a future extension, not as silent holes.",
+      },
+      {
+        title: "Deduplication belongs in the key",
+        body:
+          "The primary key is a SHA-256 hash of the item's guid or link, and inserts are atomic, so re-reading a feed cannot create a second copy. Date-ordered keys give reverse-chronological traversal for free.",
+      },
+      {
+        title: "One registry to extend the network",
+        body:
+          "Adding a feed is one entry in sources.ts — collector, API and filters pick it up on their own. The sources dashboard then shows its collection status next to the others, error state included.",
+      },
+    ],
+    deliverables: [
+      "Night interface with particle wordmark, FR/EN",
+      "Collector telemetry: indexed articles, feeds, errors, last sync",
+      "Search console: full-text query and five facets",
+      "Sources dashboard: counts, sync times and error states",
+      "Hono API: articles, sources, stats, manual collection",
+    ],
+    tiles: [
+      {
+        label: "telemetry — indexed, tracked, in error, last sync",
+        src: "/public/shots/cf-telemetry.webp",
+        ratio: "1600/1000",
+        bg: "#0A0A0C",
+      },
+      {
+        label: "search for climat, facets still in place",
+        src: "/public/shots/cf-search.webp",
+        ratio: "1600/1000",
+        bg: "#0A0A0C",
+      },
+    ],
+    gallery: [
+      {
+        label: "Article cards — source, date, photograph, outbound link",
+        src: "/public/shots/cf-articles.webp",
+        ratio: "1600/1000",
+        url: "flux.simoncourtois.com",
+        bg: "#0A0A0C",
+        raised: false,
+      },
+      {
+        label: "Sources — 20 organisations, 22 feeds, errors visible",
+        src: "/public/shots/cf-sources.webp",
+        ratio: "1440/1575",
+        url: "flux.simoncourtois.com/sources",
+        bg: "#0A0A0C",
+        raised: true,
+      },
+    ],
+  },
+  {
+    name: "MontLivre",
+    client: "In-house",
+    kind: "Desktop reading app",
+    year: "2026",
+    duration: "In-house, ongoing",
+    summary:
+      "A Windows e-book reader rebuilt from a 122 MB Electron app into a 4.16 MB Tauri shell, with a Swiss-poster interface that stops at the edge of the page you read.",
+    context:
+      "Version 1 was 6,926 lines of Electron carrying its own layout engine and a 122 MB installer. Version 2 hands reading to foliate-js and the shell to Tauri 2, which rides the WebView2 already on every Windows machine: 3,626 lines, a 4.16 MB installer, around 30 MB of memory at rest. It reads EPUB, MOBI, AZW3, FB2 and CBZ, works offline, asks for no account and sends nothing anywhere.",
+    // Cut to the preview's own 4/3 rather than letting CSS crop the window
+    // capture: the library grid runs past the bottom of that capture, so any
+    // crop of it slices a row of covers. This one ends on a clean line after
+    // the first row, with the app's own background extended to fill 4/3.
+    image: "/public/shots/ml-page-library-4x3.webp",
+    imageRatio: "840/630",
+    hero: {
+      src: "/public/shots/ml-page-library.webp",
+      ratio: "838/540",
+      url: "MontLivre 2.3.5 — Bibliothèque",
+    },
+    stage: {
+      bg: "#e1e1e1",
+      shadow: "18px 18px 0 #000000",
+      border: "1px solid #000000",
+    },
+    reasons: [
+      {
+        title: "Three rules hold the whole interface",
+        body:
+          "No rounded corners, no blurred shadows, one bright colour on screen at a time. Shadows are solid offsets, rules are hairlines, and the palette — Yolk, Ochre, Violet, Moss on Coal, Ash and Cloud — never runs two accents at once. The result is a typographic poster you can operate.",
+      },
+      {
+        title: "The reading page gets none of it",
+        body:
+          "Every decoration stops at the chrome. The page itself is a serif on paper: no accent, no shadow, no shape. The interface is allowed a personality precisely because the book is not asked to share it.",
+      },
+      {
+        title: "Covers are generated, not defaulted",
+        body:
+          "A book with no cover does not get a grey rectangle. Colour, shape and tilt come from a hash of the title, so the poster is stable across launches and no two neighbours look alike — the shelf reads as a shelf rather than a spreadsheet.",
+      },
+      {
+        title: "Resume that survives a change of type size",
+        body:
+          "Position is stored as a CFI, not a scroll offset. Change the text size, the margins or the number of pages, and the book still opens exactly where it was left.",
+      },
+      {
+        title: "No bundler, no Node",
+        body:
+          "The front end is HTML, CSS and native ES modules served as they are written; the only toolchain is Rust. Nothing between the source and the running app means nothing to debug between them either.",
+      },
+      {
+        title: "The front end holds no keys",
+        body:
+          "It has no filesystem permission at all. It passes identifiers, and store.rs turns them into paths under the application data folder — imported books are copied there rather than referenced in place.",
+      },
+    ],
+    deliverables: [
+      "Visual system: Archivo display, Literata for reading, four accents",
+      "Y2K shape set and square-cut icon set, inline SVG",
+      "Four screens: library, reader, annotations, settings",
+      "Generated cover system, hashed from the title",
+      "Tauri 2 shell, signed in-app updates, 4.16 MB installer",
+    ],
+    tiles: [
+      {
+        label: "generated covers, hashed from the title",
+        src: "/public/shots/ml-detail-covers.webp",
+        ratio: "760/520",
+        bg: "#e1e1e1",
+      },
+      {
+        label: "highlight in ochre, on paper",
+        src: "/public/shots/ml-detail-highlight.webp",
+        ratio: "760/520",
+        bg: "#000000",
+      },
+    ],
+    gallery: [
+      {
+        label: "Reader",
+        src: "/public/shots/ml-page-reader.webp",
+        ratio: "838/540",
+        url: "MontLivre — Lecture",
+        bg: "#ff5500",
+        raised: false,
+      },
+      {
+        label: "Annotations",
+        src: "/public/shots/ml-page-notes.webp",
+        ratio: "838/540",
+        url: "MontLivre — Annotations",
+        bg: "#e1e1e1",
+        raised: true,
+      },
+      {
+        label: "Settings",
+        src: "/public/shots/ml-page-settings.webp",
+        ratio: "838/540",
+        url: "MontLivre — Réglages",
+        bg: "#7d00ff",
         raised: false,
       },
     ],

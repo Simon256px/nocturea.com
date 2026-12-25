@@ -101,6 +101,10 @@ function redirectStub(to: string): string {
 }
 for (const p of PAGES) writeOut("fr/" + p + ".html", redirectStub(frPath(p)));
 for (const project of projects) writeOut("work/" + project.slug + ".html", redirectStub(project.url));
+// The identity guidelines used to be a separate case study. Keep the old
+// addresses alive and send them to the studio case, where those plates now live.
+writeOut("en/work/nocturea-identity.html", redirectStub("/en/work/nocturea.html"));
+writeOut("work/nocturea-identity.html", redirectStub("/en/work/nocturea.html"));
 
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Built ${staticPages.length} pages + redirections + ${projects.length} case studies into _site/ in ${ms} ms`);
