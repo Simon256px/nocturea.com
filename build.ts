@@ -163,6 +163,9 @@ for (const p of PAGES) writeOut("fr/" + p + ".html", redirectStub(frPath(p)));
 // addresses alive and send them to the studio case, where those plates now live.
 writeOut("en/work/nocturea-identity.html", redirectStub("/en/work/nocturea.html"));
 writeOut("work/nocturea-identity.html", redirectStub("/work/nocturea.html"));
+// Lisière was the previous fourth concept. Keep the old addresses alive.
+writeOut("en/work/lisiere.html", redirectStub("/en/work/maison-silex.html"));
+writeOut("work/lisiere.html", redirectStub("/work/maison-silex.html"));
 
 const ms = (performance.now() - t0).toFixed(1);
 console.log(`Built ${staticPages.length} pages + redirections + ${projects.length * 2} case studies into _site/ in ${ms} ms`);

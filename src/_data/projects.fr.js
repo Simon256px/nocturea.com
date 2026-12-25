@@ -129,102 +129,102 @@ export default {
     kind: "Identité + boutique vintage",
     duration: "Concept, deux semaines",
     summary:
-      "Une identité et une boutique de concept pour une friperie indépendante : chaque vêtement est une pièce numérotée, indexée par matière, coupe et décennie, avec une étiquette plutôt qu'une grille de produits.",
+      "Une identité et une boutique de concept pour une friperie indépendante : un fond crème, un nom en empattement sur toute la page, des looks détourés, et des blocs de couleur autour de vrais vêtements.",
     context:
-      "Ceci est une étude de concept, pas une commande. Le brief est celui d'une petite friperie à Lille, qui vend des pièces uniques et refuse l'allure d'une boutique générique : cartes identiques, filtre de taille, photographie d'ambiance. L'accueil ouvre sur un vêtement, le numéro 014, dessiné à plat. Son étiquette porte la taille, la matière, l'année, l'état et le prix. Le reste du stock est un registre, groupé par matière. Rien n'est photographié depuis un catalogue.",
+      "Ceci est une étude de concept, pas une commande. Le brief est celui d'une petite friperie à Lille, qui vend des pièces uniques et refuse l'allure d'une boutique générique. L'accueil ouvre sur le nom OCTAVE, composé en empattement lourd sur le fond crème. Une rangée de looks détourés suit, puis des vêtements photographiés et détourés, qui flottent autour d'un texte court. Un bandeau typographique porte les arrivages de la semaine. Plus bas, trois blocs de couleur — lavande, chartreuse, terre — associent chacun une question simple à une vraie photographie de vêtements, de pièce à plat ou de look.",
     reasons: [
       {
-        title: "Une pièce, pas un produit",
+        title: "Le nom est la devanture",
         body:
-          "L'accueil n'ouvre pas sur une grille de manteaux. Il ouvre sur un vêtement, numéroté 014, parce qu'une friperie vend un objet unique. Le plat est dessiné : la boutique n'emprunte pas la photographie des vêtements de quelqu'un d'autre.",
+          "OCTAVE est composé en empattement lourd, assez grand pour se lire comme une enseigne. La navigation reste petite, au-dessus. Une friperie n'a pas besoin d'un bloc logo quand le nom peut tenir le haut de la page.",
       },
       {
-        title: "L'étiquette tient les faits",
+        title: "Les looks tiennent sur le crème",
         body:
-          "Taille, matière, décennie, état et prix tiennent sur une étiquette, à côté de la pièce. Un visiteur qui veut savoir si un manteau ira n'a pas à chercher dans un texte écrit pour un moteur de recherche.",
+          "Huit silhouettes sont détourées et alignées sous le nom. Il n'y a ni fond de studio ni carte produit. Les vêtements sont l'image, et chaque silhouette garde sa pose.",
       },
       {
-        title: "Le stock est un index",
+        title: "Les vêtements flottent autour du texte",
         body:
-          "Le catalogue est un registre : numéro, pièce, taille, coupe, décennie, prix, groupé par matière. Laine, coton, cuir et soie sont des sections, pas des filtres cachés derrière un menu. Quarante-deux pièces se lisent sans grille.",
+          "Une nature morte, un bomber, un cuir et une maille se tiennent autour d'un paragraphe court. Le texte dit ce que la boutique vend. Les objets le montrent, sans légende sous chacun.",
       },
       {
-        title: "Une couleur de cire, pour la boutique",
+        title: "Trois couleurs, trois questions",
         body:
-          "Le coton est le fond, l'encre est le trait, et un seul rouge de cire marque le nom et le bord de l'étiquette. La couleur appartient au ticket, pas à une campagne de saison.",
+          "Lavande, chartreuse et terre portent chacune une question que l'on se pose vraiment : rien à se mettre, rien qui aille, comment le porter. Chaque bloc est moitié texte, moitié photographie, avec un bouton rectangulaire fin.",
       },
       {
-        title: "Le téléphone garde la même pièce",
+        title: "Une pièce garde ses faits",
         body:
-          "Sur un téléphone, le numéro, le plat, l'étiquette et le prix restent dans cet ordre. Les arrivages de la semaine suivent en liste courte. La boutique reste lisible dans la rue, sans icône de panier ni bandeau promotionnel.",
+          "Ouvrir un vêtement montre la photographie, la taille, la matière, l'année, l'état, les mesures et le prix. La boutique peut être généreuse à l'accueil et précise sur la pièce.",
       },
     ],
     deliverables: [
-      "Marque en étiquette, palette coton, encre et cire",
-      "Accueil de la boutique : une pièce numérotée, son étiquette, les arrivages de la semaine",
-      "Index du stock groupé par matière, avec taille, coupe, décennie et prix",
-      "Page pièce avec mesures et une réservation de quarante-huit heures",
+      "Nom en empattement, palette crème, lavande, chartreuse et terre",
+      "Accueil de la boutique : nom, looks détourés, vêtements flottants, bandeau des arrivages",
+      "Trois blocs de couleur, chacun une question et une vraie photographie",
+      "Page pièce avec mesures, état et une réservation de quarante-huit heures",
       "Écrit comme une étude de concept, pas comme une livraison client",
     ],
     tiles: [
-      "étiquette — chaque pièce a son numéro",
-      "pièce 014 — les mesures, puis le prix",
+      "nom, étiquette et les quatre couleurs",
+      "pièce 014 — la photographie, puis les faits",
     ],
     gallery: [
-      "Index — par matière, puis par taille",
-      "Accueil sur téléphone — la pièce, puis l'étiquette",
+      "Blocs de couleur — lavande, chartreuse, terre",
+      "Accueil sur téléphone — le nom, les looks, les couleurs",
     ],
   },
 
-  lisiere: {
+  "maison-silex": {
     client: "Étude de concept",
-    kind: "Identité + atelier de paysage",
+    kind: "Identité + architecture résidentielle",
     duration: "Concept, deux semaines",
     summary:
-      "Une identité et un site de concept pour un atelier de paysage : un marais est dessiné en courbes de niveau et en une marche de trois stations, et le même site est montré en quatre saisons.",
+      "Une identité et un site de concept pour un atelier de maisons contemporaines : une photographie plein cadre, un nom en linéale sur le toit, et une galerie blanche des pièces.",
     context:
-      "Ceci est une étude de concept, pas une commande. Le brief est celui d'un atelier de paysage dont le travail est un site, pas un bâtiment. Un cabinet qui construit des salles et un atelier qui dessine un marais ne doivent partager ni plan, ni grille, ni palette. Lisière ouvre sur le marais de la Deûle en hiver : le brouillard comme fond, la mousse comme encre, le roseau comme seul trait du chemin. Le visiteur traverse la berge, la roselière et la passerelle avant de lire une liste de projets.",
+      "Ceci est une étude de concept, pas une commande. Le brief est celui d'un atelier qui dessine des maisons contemporaines et veut que le bâtiment se voie. Marchal, l'autre concept d'architecture, laisse les photographies dehors et ouvre sur un plan. Maison Silex fait l'inverse. L'accueil est la photographie d'une maison blanche sous un ciel clair. Le nom est composé en linéale lourde et traverse le toit. Un petit bouton en pilule et un chiffre discret — dix-huit maisons depuis 2018 — se tiennent sur l'image. En dessous, la page devient blanche : un titre serré, un contre-titre pâle, des photographies décalées avec des légendes courtes, et une liste numérotée séparée par des filets.",
     reasons: [
       {
-        title: "Le site se traverse, il ne se cadre pas",
+        title: "La maison est la première image",
         body:
-          "L'accueil est un horizon, un champ de courbes et un chemin. Le nom du marais est composé en italique, à l'échelle d'un lieu plutôt que d'un logo. Il n'y a ni façade ni plan d'étage : le travail, c'est le sol lui-même.",
+          "L'accueil ouvre sur une photographie, plein cadre. La lumière, le verre et les volumes blancs font le travail qu'un paragraphe ne peut pas faire. Le nom se pose sur le toit, assez grand pour se lire depuis l'image.",
       },
       {
-        title: "Trois stations font la marche",
+        title: "Une linéale, pas de monogramme",
         body:
-          "Berge, roselière, passerelle. Chaque station dit ce qui est là et ce qui a été laissé. Un projet de paysage se comprend en le traversant, pas par une galerie de vues finies.",
+          "MAISON SILEX est une seule linéale lourde. Aucun symbole ne l'accompagne. Les faits — lieu, surface, programme, statut — restent petits, dans une linéale simple.",
       },
       {
-        title: "Les saisons sont l'index",
+        title: "La galerie reste blanche",
         body:
-          "Le même marais est montré quatre fois : l'eau haute, les tiges neuves, l'ombre rare, les tiges sèches. L'atelier ne présente pas un projet comme une seule photographie prise le meilleur jour.",
+          "Sous la photographie, la page est blanche et calme. Un titre noir serré fait face à un contre-titre pâle. Les photographies tiennent dans une grille décalée, chacune avec une légende courte en capitales.",
       },
       {
-        title: "Le roseau marque le chemin, et rien d'autre",
+        title: "Quatre raisons, sur des filets",
         body:
-          "La mousse est l'encre, la terre marque la berge, le roseau marque la marche. La palette vient du site. Ce n'est pas une couleur de marque posée sur un modèle neutre.",
+          "Une liste numérotée ferme la page : un plan fait pour vivre, le calme et la lumière, une écriture minimale, un lieu privé. Chaque ligne est séparée par un filet fin. Rien n'est mis en boîte.",
       },
       {
-        title: "La marque est une rive",
+        title: "La carte projet garde les mêmes faits",
         body:
-          "Trois lignes, dont une est le chemin. L'atelier porte le nom du bord entre l'eau et le sol. La marque reste une ligne, parce qu'un atelier de paysage n'a pas besoin d'un monogramme construit comme un bâtiment.",
+          "La carte reprend la photographie et les quatre faits. Un atelier qui envoie une carte et une adresse doit montrer la même maison, pas une seconde identité.",
       },
     ],
     deliverables: [
-      "Marque : une rive réduite à trois lignes",
-      "Palette tirée du site : brouillard, mousse, terre, roseau",
-      "Accueil du site : le marais, le chemin, trois stations",
-      "Marche d'hiver et planche des quatre saisons du même site",
+      "Nom en linéale composé sur la photographie",
+      "Accueil : maison plein cadre, bouton en pilule, chiffre discret",
+      "Galerie blanche : photographies décalées et légendes courtes",
+      "Liste numérotée et carte projet avec quatre faits",
       "Écrit comme une étude de concept, pas comme une livraison client",
     ],
     tiles: [
-      "la marque — une rive, une ligne",
-      "le même site, quatre saisons",
+      "le nom en travers du toit",
+      "carte projet — lieu, surface, programme, statut",
     ],
     gallery: [
-      "Marche d'hiver — berge, roselière, passerelle",
-      "Accueil sur téléphone — le marais, puis les trois stations",
+      "Galerie — volumes blancs, pièces, légendes",
+      "Accueil sur téléphone — le nom, puis la page blanche",
     ],
   },
 

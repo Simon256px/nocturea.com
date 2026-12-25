@@ -17,6 +17,8 @@
 //
 // Order is commercial, not chronological. The first three cards on the home
 // page are a delivered festival site, an architecture practice, and a shop.
+// Maison Silex follows: a second architecture concept, photographic where
+// Marchal stays on the plan.
 
 import french from "./projects.fr.js";
 
@@ -238,9 +240,9 @@ const projects = [
     year: "2026",
     duration: "Concept, two weeks",
     summary:
-      "A concept identity and shop for an independent friperie: each garment is a numbered piece, indexed by material, cut and decade, with a hang tag instead of a product grid.",
+      "A concept identity and shop for an independent friperie: a cream ground, a serif name across the page, cut-out looks, and colour blocks built around real garments.",
     context:
-      "This is a concept study, not a commissioned client. The brief is a small vintage shop in Lille that sells unique pieces and refuses the look of a generic storefront: identical cards, a size filter, a lifestyle photograph. The home page opens on one garment, number 014, drawn as a flat. Its tag carries the size, the material, the year, the condition and the price. The rest of the stock is a ledger, grouped by material. Nothing is photographed from a catalogue.",
+      "This is a concept study, not a commissioned client. The brief is a small vintage shop in Lille that sells unique pieces and refuses the look of a generic storefront. The home page opens on the name OCTAVE, set in a heavy serif across the cream ground. A row of cut-out looks follows, then garments photographed and cut out, floating around a short text. A typographic band carries the week's arrivals. Further down, three colour blocks — lavender, chartreuse, terracotta — each pair a plain question with a real photograph of clothes, a flat lay or a look.",
     image: "/public/shots/octave-home.webp",
     imageRatio: "3200/2000",
     hero: {
@@ -249,161 +251,161 @@ const projects = [
       url: "octave.example",
     },
     stage: {
-      bg: "#efe4d2",
-      shadow: "12px 12px 0 #6f2c34",
-      border: "1px solid #1c140e",
+      bg: "#f3eee4",
+      shadow: "0 40px 120px rgba(40, 28, 16, .16)",
+      border: "1px solid #e4d9c8",
     },
     reasons: [
       {
-        title: "A piece, not a product",
+        title: "The name is the shopfront",
         body:
-          "The home page does not open on a grid of coats. It opens on one garment, numbered 014, because a friperie sells a single object. The flat is drawn, so the shop does not borrow a stock photograph of someone else's clothes.",
+          "OCTAVE is set in a heavy serif, large enough to read as a sign. The navigation stays small above it. A friperie does not need a logo lockup when the name can hold the top of the page.",
       },
       {
-        title: "The tag holds the facts",
+        title: "Looks stand on the cream",
         body:
-          "Size, material, decade, condition and price sit on a hang tag beside the piece. A visitor who needs to know whether a coat will fit does not hunt through a description written for a search engine.",
+          "Eight figures are cut out and lined up under the name. There is no studio backdrop and no product card. The clothes are the picture, and each silhouette keeps its own stance.",
       },
       {
-        title: "The stock is an index",
+        title: "Garments float around the text",
         body:
-          "The catalogue is a ledger: number, piece, size, cut, decade, price, grouped by material. Wool, cotton, leather and silk are sections, not filters hidden behind a menu. Forty-two pieces can be read without a grid.",
+          "A flat lay, a bomber, a leather jacket and a knit hang around a short paragraph. The text says what the shop sells. The objects show it, without a caption under each one.",
       },
       {
-        title: "One wax colour, for the shop",
+        title: "Three colours, three questions",
         body:
-          "Cotton is the ground, ink is the line, and a single wax red marks the name and the edge of the tag. The colour belongs to the ticket, not to a seasonal campaign.",
+          "Lavender, chartreuse and terracotta each carry one question a visitor actually asks: nothing to wear, nothing that fits, how to wear it. Each block is half text, half photograph, with a thin rectangular button.",
       },
       {
-        title: "The phone keeps the same piece",
+        title: "A piece still has its facts",
         body:
-          "On a phone the number, the flat, the tag and the price stay in that order. The week's arrivals follow as a short list. The shop remains readable in the street, without a cart icon or a promotional banner.",
+          "Opening a garment shows the photograph, the size, the material, the year, the condition, the measurements and the price. The shop can be lush on the home page and precise on the piece.",
       },
     ],
     deliverables: [
-      "Hang-tag mark and cotton, ink and wax palette",
-      "Shop home: one numbered piece, its tag, the week's arrivals",
-      "Stock index grouped by material, with size, cut, decade and price",
-      "Piece page with measurements and a hold of forty-eight hours",
+      "Serif wordmark and cream, lavender, chartreuse and terracotta palette",
+      "Shop home: name, cut-out looks, floating garments, arrivals band",
+      "Three colour blocks pairing a question with a real photograph",
+      "Piece page with measurements, condition and a hold of forty-eight hours",
       "Written as a concept study, not a live client delivery",
     ],
     tiles: [
       {
-        label: "hang tag — each piece has its number",
+        label: "wordmark, hang tag and the four colours",
         src: "/public/shots/octave-mark.webp",
         ratio: "2400/1800",
-        bg: "#e4d5c0",
+        bg: "#f3eee4",
       },
       {
-        label: "piece 014 — measurements, then the price",
+        label: "piece 014 — the photograph, then the facts",
         src: "/public/shots/octave-piece.webp",
         ratio: "2400/1800",
-        bg: "#efe4d2",
+        bg: "#f3eee4",
       },
     ],
     gallery: [
       {
-        label: "Index — by material, then by size",
+        label: "Colour blocks — lavender, chartreuse, terracotta",
         src: "/public/shots/octave-index.webp",
         ratio: "3200/2000",
-        url: "octave.example/index",
-        bg: "#efe4d2",
+        url: "octave.example/looks",
+        bg: "#f3eee4",
         raised: false,
       },
       {
-        label: "Home on a phone — the piece, then the tag",
+        label: "Home on a phone — the name, the looks, the colours",
         src: "/public/shots/octave-mobile.webp",
         ratio: "780/1688",
-        bg: "#efe4d2",
+        bg: "#f3eee4",
         raised: true,
         framed: false,
       },
     ],
   },
   {
-    name: "Lisière",
+    name: "Maison Silex",
     client: "Concept study",
-    kind: "Identity + landscape studio",
+    kind: "Identity + residential architecture",
     year: "2026",
     duration: "Concept, two weeks",
     summary:
-      "A concept identity and site for a landscape studio: a marsh is drawn as contours and a walk of three stations, and the same site is shown through four seasons.",
+      "A concept identity and site for a contemporary house studio: a full-frame photograph, a grotesque name across the roof, and a white gallery of rooms.",
     context:
-      "This is a concept study, not a commissioned client. The brief is a landscape studio whose work is a site, not a building. A practice that builds rooms and a studio that draws a marsh should not share a plan, a grid or a palette. Lisière opens on the Marais de la Deûle in winter: fog as the ground, moss as the ink, reed as the only line of the path. The visitor walks the bank, the reed bed and the footbridge before reading a list of projects.",
-    image: "/public/shots/lisiere-home.webp",
+      "This is a concept study, not a commissioned client. The brief is a studio that designs contemporary houses and wants the building to be seen. Marchal, the other architecture concept, keeps photographs out and opens on a plan. Maison Silex does the opposite. The home page is a photograph of a white house under a clear sky. The name is set in a heavy grotesque and crosses the roof. A small pill button and a quiet figure — eighteen houses since 2018 — sit on the image. Below, the page turns white: a tight headline, a pale counter-title, staggered photographs with short captions, and a numbered list separated by hairlines.",
+    image: "/public/shots/silex-home.webp",
     imageRatio: "3200/2000",
     hero: {
-      src: "/public/shots/lisiere-home.webp",
+      src: "/public/shots/silex-home.webp",
       ratio: "3200/2000",
-      url: "lisiere.example",
+      url: "maisonsilex.example",
     },
     stage: {
-      bg: "#dfe4dc",
-      shadow: "0 40px 120px rgba(36, 56, 44, .28)",
-      border: "1px solid #24382c",
+      bg: "#ffffff",
+      shadow: "0 40px 120px rgba(16, 24, 40, .12)",
+      border: "1px solid #e7e7e7",
     },
     reasons: [
       {
-        title: "The site is crossed, not framed",
+        title: "The house is the first image",
         body:
-          "The home page is a horizon, a field of contours and a path. The name of the marsh is set in italic, at the scale of a place rather than a logo. There is no facade and no floor plan: the work is the ground itself.",
+          "The home page opens on a photograph, full frame. Light, glass and white volumes do the work a paragraph cannot. The name sits on the roof, large enough to be read from the picture.",
       },
       {
-        title: "Three stations make the walk",
+        title: "One grotesque, no monogram",
         body:
-          "Bank, reed bed, footbridge. Each station says what is there and what was left alone. A landscape project is understood by moving through it, not by a gallery of finished views.",
+          "MAISON SILEX is a single heavy grotesque. There is no symbol beside it. The facts — place, surface, programme, status — stay small, in a plain sans.",
       },
       {
-        title: "The seasons are the index",
+        title: "The gallery stays white",
         body:
-          "The same marsh is shown four times: high water, new stems, rare shade, dry stems. The studio does not present a project as a single photograph taken on the best day.",
+          "Below the photograph the page is white and quiet. A tight black headline faces a pale counter-title. Photographs sit in a staggered grid, each with a short caption in capitals.",
       },
       {
-        title: "Reed marks the path, and nothing else",
+        title: "Four reasons, on hairlines",
         body:
-          "Moss is the ink, earth marks the bank, reed marks the walk. The palette comes from the site. It is not a brand colour laid over a neutral template.",
+          "A numbered list closes the page: a plan made for living, calm and light, a minimal writing, a private place. Each line is separated by a thin rule. Nothing is boxed.",
       },
       {
-        title: "The mark is a shore",
+        title: "A project card keeps the same facts",
         body:
-          "Three lines, one of them the path. The studio is named after the edge between water and ground. The mark stays a line, because a landscape practice does not need a monogram built like a building.",
+          "The card repeats the photograph and the four facts. A studio that sends a card and a URL should show the same house, not a second identity.",
       },
     ],
     deliverables: [
-      "Mark: a shore reduced to three lines",
-      "Palette drawn from the site: fog, moss, earth, reed",
-      "Site home: the marsh, the path, three stations",
-      "Winter walk and a four-season plate of the same site",
+      "Grotesque wordmark set across the photograph",
+      "Home: full-frame house, pill button, quiet figure",
+      "White gallery: staggered photographs and short captions",
+      "Numbered list and a project card with four facts",
       "Written as a concept study, not a live client delivery",
     ],
     tiles: [
       {
-        label: "the mark — a shore, one line",
-        src: "/public/shots/lisiere-mark.webp",
+        label: "the name across the roof",
+        src: "/public/shots/silex-mark.webp",
         ratio: "2400/1800",
-        bg: "#24382c",
+        bg: "#d7e4ef",
       },
       {
-        label: "the same site, four seasons",
-        src: "/public/shots/lisiere-seasons.webp",
+        label: "project card — place, surface, programme, status",
+        src: "/public/shots/silex-card.webp",
         ratio: "2400/1800",
-        bg: "#cfd6c8",
+        bg: "#ffffff",
       },
     ],
     gallery: [
       {
-        label: "Winter walk — bank, reed bed, footbridge",
-        src: "/public/shots/lisiere-site.webp",
+        label: "Gallery — white volumes, rooms, captions",
+        src: "/public/shots/silex-project.webp",
         ratio: "3200/2000",
-        url: "lisiere.example/marais",
-        bg: "#24382c",
+        url: "maisonsilex.example/maisons",
+        bg: "#ffffff",
         raised: false,
       },
       {
-        label: "Home on a phone — the marsh, then the three stations",
-        src: "/public/shots/lisiere-mobile.webp",
+        label: "Home on a phone — the name, then the white page",
+        src: "/public/shots/silex-mobile.webp",
         ratio: "780/1688",
-        bg: "#24382c",
+        bg: "#7eafd4",
         raised: true,
         framed: false,
       },
