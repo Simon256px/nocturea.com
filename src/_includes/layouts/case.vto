@@ -7,30 +7,30 @@ layout: layouts/base.vto
 {{ set stage = `--stage-bg:${project.stage.bg}; --stage-shadow:${project.stage.shadow}; --stage-border:${project.stage.border}` }}
 
 <section class="wrap case-back">
-  <a href="/en/work.html" class="back">← Work</a>
+  <a href="{{ ui.backHref }}" class="back">{{ ui.back }}</a>
 </section>
 
 <section class="wrap case-head rule-bottom">
-  <div class="kicker">( 02 ) — CASE STUDY</div>
+  <div class="kicker">{{ ui.kicker }}</div>
   <h1>{{ project.name }}</h1>
   <div class="case-meta">
     <div>
-      <span class="kicker">Client</span>
+      <span class="kicker">{{ ui.client }}</span>
       <p class="case-meta__value">{{ project.client }}</p>
     </div>
     <div>
-      <span class="kicker">Scope</span>
+      <span class="kicker">{{ ui.scope }}</span>
       <p class="case-meta__value">{{ project.kind }}</p>
     </div>
     <div>
-      <span class="kicker">Year</span>
+      <span class="kicker">{{ ui.year }}</span>
       <p class="case-meta__value">{{ project.year }}</p>
     </div>
     {{# Duration is optional. A festival site has no mission length worth
         stating, and a fourth cell holding a stand-in reads worse than three. #}}
     {{- if project.duration }}
     <div>
-      <span class="kicker">Duration</span>
+      <span class="kicker">{{ ui.duration }}</span>
       <p class="case-meta__value">{{ project.duration }}</p>
     </div>
     {{- /if }}
@@ -61,7 +61,7 @@ layout: layouts/base.vto
 </section>
 
 <section class="wrap section split reveal">
-  <h2 class="label">The context</h2>
+  <h2 class="label">{{ ui.context }}</h2>
   <p class="statement">{{ project.context }}</p>
 </section>
 
@@ -79,7 +79,7 @@ layout: layouts/base.vto
 
 <section class="rule-top reveal">
   <div class="wrap section">
-    <h2 class="label label--spaced">The reasoning</h2>
+    <h2 class="label label--spaced">{{ ui.reasoning }}</h2>
     {{- for reason of project.reasons }}
     <div class="reason">
       <div>
@@ -121,7 +121,7 @@ layout: layouts/base.vto
 
 <section class="rule-top reveal">
   <div class="wrap section split">
-    <h2 class="label">What shipped</h2>
+    <h2 class="label">{{ ui.shipped }}</h2>
     <div class="deliverables">
       {{- for deliverable of project.deliverables }}
       <div class="deliverable">
@@ -136,10 +136,10 @@ layout: layouts/base.vto
 <section class="rule-top reveal">
   <div class="wrap next">
     <div>
-      <span class="kicker">Next project</span>
+      <span class="kicker">{{ ui.next }}</span>
       <p class="next__name">{{ project.nextName }}</p>
     </div>
-    <a href="{{ project.nextUrl }}" class="btn-outline">Open</a>
+    <a href="{{ project.nextUrl }}" class="btn-outline">{{ ui.open }}</a>
   </div>
 </section>
 

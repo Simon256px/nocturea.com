@@ -1082,7 +1082,7 @@ a:hover { color: var(--accent-hover); }
   .site-header { padding: 0 16px; font-size: 10px; gap: 10px; }
   .site-header nav { gap: 12px; justify-content: flex-end; }
   .brand-year { display: none; }
-  .wrap { padding: 0 18px; }
+  .wrap { padding-inline: 18px; }
   .hero { padding: calc(var(--header-h) + 20px) 18px 28px; }
   .hero-top span:last-child { display: none; }
   .grid-2 { grid-template-columns: 1fr; }

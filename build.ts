@@ -77,30 +77,95 @@ for (const [srcFile, outFile, defaults] of staticPages) {
 const caseLayoutRaw = readFileSync(join(SRC_DIR, "_includes", "layouts", "case.vto"), "utf8");
 const caseParsed = parseFrontmatter(caseLayoutRaw);
 
+const caseUi = {
+  fr: {
+    back: "← Projets",
+    backHref: "/work.html",
+    kicker: "( 02 ) — ÉTUDE DE CAS",
+    client: "Client",
+    scope: "Mission",
+    year: "Année",
+    duration: "Durée",
+    context: "Le contexte",
+    reasoning: "Le raisonnement",
+    shipped: "Les livrables",
+    next: "Projet suivant",
+    open: "Ouvrir",
+  },
+  en: {
+    back: "← Work",
+    backHref: "/en/work.html",
+    kicker: "( 02 ) — CASE STUDY",
+    client: "Client",
+    scope: "Scope",
+    year: "Year",
+    duration: "Duration",
+    context: "The context",
+    reasoning: "The reasoning",
+    shipped: "What shipped",
+    next: "Next project",
+    open: "Open",
+  },
+} as const;
+
+function ordinal(index: number): string {
+  return String(index + 1).padStart(2, "0");
+}
+
+function caseProject(project: (typeof projects)[number], lang: "fr" | "en") {
+  if (lang === "en") return project;
+  const copy = project.fr;
+  return {
+    ...project,
+    client: copy.client,
+    kind: copy.kind,
+    duration: copy.duration,
+    summary: copy.summary,
+    context: copy.context,
+    reasons: copy.reasons.map((reason, index) => ({ ...reason, num: ordinal(index) })),
+    deliverables: copy.deliverables.map((label, index) => ({ label, num: ordinal(index) })),
+    tiles: project.tiles.map((tile, index) => ({ ...tile, label: copy.tiles[index] })),
+    gallery: project.gallery.map((item, index) => ({ ...item, label: copy.gallery[index] })),
+    nextUrl: project.nextUrlFr,
+  };
+}
+
 for (const project of projects) {
-  const html = await renderWithLayouts(caseParsed.body, {
-    ...caseParsed.data,
-    lang: "en",
-    enUrl: project.url,
-    frUrl: "/work.html",
-    url: project.url,
-    title: `${project.name} — Nocturea`,
-    description: project.summary,
-    active: "work",
-    project,
-  });
-  writeOut(project.url, html);
+  for (const lang of ["fr", "en"] as const) {
+    const localized = caseProject(project, lang);
+    const url = lang === "fr" ? project.urlFr : project.urlEn;
+    const html = await renderWithLayouts(caseParsed.body, {
+      ...caseParsed.data,
+      lang,
+      enUrl: project.urlEn,
+      frUrl: project.urlFr,
+      url,
+      title: `${project.name} — Nocturea`,
+      description: localized.summary,
+      active: "work",
+      project: localized,
+      ui: caseUi[lang],
+    });
+    writeOut(url, html);
+  }
 }
 
 
-// Anciennes adresses : /fr/* (ancien français) et /work/<slug>.html (ancienne étude de cas anglaise)
-// restent valides grâce à de minuscules pages de redirection (meta refresh + canonical, sans script).
+// Anciennes adresses : /fr/* (ancien français) restent valides grâce à de
+// minuscules pages de redirection (meta refresh + canonical, sans script).
+// /work/<slug>.html n'est plus une redirection : c'est l'étude de cas française.
 function redirectStub(to: string): string {
   const abs = "https://nocturea.com" + to;
   return "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Redirection — Nocturea</title>\n<meta name=\"robots\" content=\"noindex\" />\n<link rel=\"canonical\" href=\"" + abs + "\" />\n<meta http-equiv=\"refresh\" content=\"0; url=" + to + "\" />\n</head>\n<body>\n<p><a href=\"" + to + "\">Redirection vers " + abs + "</a></p>\n</body>\n</html>\n";
 }
 for (const p of PAGES) writeOut("fr/" + p + ".html", redirectStub(frPath(p)));
-for (const project of projects) writeOut("work/" + project.slug + ".html", redirectStub(project.url));
+// The identity guidelines used to be a separate case study. Keep the old
+// addresses alive and send them to the studio case, where those plates now live.
+writeOut("en/work/nocturea-identity.html", redirectStub("/en/work/nocturea.html"));
+writeOut("work/nocturea-identity.html", redirectStub("/work/nocturea.html"));
+// Lisière was the previous fourth concept. Keep the old addresses alive.
+writeOut("en/work/lisiere.html", redirectStub("/en/work/maison-silex.html"));
+writeOut("work/lisiere.html", redirectStub("/work/maison-silex.html"));
 
 const ms = (performance.now() - t0).toFixed(1);
-console.log(`Built ${staticPages.length} pages + redirections + ${projects.length} case studies into _site/ in ${ms} ms`);
+console.log(`Built ${staticPages.length} pages + redirections + ${projects.length * 2} case studies into _site/ in ${ms} ms`);

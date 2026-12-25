@@ -77,16 +77,17 @@ extraScript: /js/home.js
     </div>
     <div class="work-cards">
       {{- for project of projects.slice(0, 3) }}
-      <a href="{{ project.url }}" class="project-card work-card" style="--stage-bg:{{ project.stage.bg }}">
+      <a href="{{ project.urlFr }}" class="project-card work-card" style="--stage-bg:{{ project.stage.bg }}">
         <div class="shot">
           <img src="{{ project.image.src }}" width="{{ project.image.w }}" height="{{ project.image.h }}" alt="" loading="lazy" />
         </div>
         <div class="project-top">
           <span class="project-idx">{{ project.num }}</span>
-          <span class="project-kind">{{ project.kind }}</span>
+          <span class="project-kind">{{ project.fr.kind }}</span>
           <span class="project-year">{{ project.year }}</span>
         </div>
         <h3 class="project-name">{{ project.name }} <span class="project-arrow">↗</span></h3>
+        <p class="project-desc">{{ project.fr.client }}</p>
       </a>
       {{- /for }}
     </div>

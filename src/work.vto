@@ -1,6 +1,6 @@
 ---
 title: "Projets — Nocturea"
-description: "Cinq projets : un site de studio, une application de lecture, un agrégateur scientifique, une identité complète et un site de festival."
+description: "Sept projets : un site de festival livré, trois études de concept pour un cabinet, une friperie et une maison contemporaine, puis le studio, un agrégateur scientifique et une application de lecture."
 active: work
 lang: fr
 enUrl: /en/work.html
@@ -8,18 +8,18 @@ frUrl: /work.html
 ---
 <section class="wrap page-hero fade d-15">
   <div class="kicker">( 02 ) — PROJETS</div>
-  <h1>Cinq projets, chacun commencé sur une page blanche.</h1>
-  <p class="lead">Sites web, applications et identités — conçus et développés de bout en bout. Survolez une ligne pour voir le projet ; ouvrez l'étude de cas (en anglais) pour lire les choix derrière chaque détail.</p>
+  <h1>Sept projets, chacun commencé sur une page blanche.</h1>
+  <p class="lead">Un site de festival livré, trois études de concept — un cabinet d'architecture, une friperie, une maison contemporaine — puis le studio et deux outils internes. Les études de concept sont présentées comme telles : ce ne sont pas des clients. Survolez une ligne pour voir le projet ; ouvrez l'étude de cas pour lire les choix derrière chaque détail.</p>
 </section>
 
 <section class="wrap work-layout">
   <div class="work-list">
     {{- for project of projects }}
-    <a href="{{ project.url }}" class="work-row">
+    <a href="{{ project.urlFr }}" class="work-row">
       <span class="work-row__num">{{ project.num }}</span>
       <span>
         <span class="work-row__name">{{ project.name }}</span>
-        <span class="work-row__line">{{ project.kind }} — {{ project.client }}</span>
+        <span class="work-row__line">{{ project.fr.kind }} — {{ project.fr.client }}</span>
       </span>
       <span class="work-row__year">{{ project.year }}</span>
     </a>
@@ -40,7 +40,7 @@ frUrl: /work.html
              class="preview-img preview-img--{{ project.image.fit }}" />
       </div>
       <p class="work-preview__name">{{ project.name }}</p>
-      <p class="body">{{ project.summary }}</p>
+      <p class="body">{{ project.fr.summary }}</p>
     </div>
     {{- /for }}
   </aside>
